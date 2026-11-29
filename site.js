@@ -29,6 +29,7 @@
       try { localStorage.setItem(FX_KEY, fxOn ? "on" : "off"); } catch (e) {}
     }
     if (fxOn) {
+      if (window.__hohGlowStart) window.__hohGlowStart();
       if (heroFxStart) heroFxStart();
       if (window.__hohFrameSnowStart) window.__hohFrameSnowStart();
       if (window.__hohLifeStart) window.__hohLifeStart();
@@ -154,9 +155,9 @@
     for (i = 0; i < (mobile ? 16 : 58); i++) far.push(flake("far"));
     for (i = 0; i < (mobile ? 8 : 32); i++) mid.push(flake("mid"));
     for (i = 0; i < (mobile ? 8 : 28); i++) near.push(flake("near"));
-    var glow = [];
+    var lampGlow = [];
     for (i = 0; i < (mobile ? 4 : 16); i++) {
-      glow.push({
+      lampGlow.push({
         x: Math.random() * size.w, y: Math.random() * size.h,
         r: Math.random() * 7 + 4,
         v: Math.random() * 0.32 + 0.12,
@@ -392,8 +393,8 @@
       });
 
       if (!mobile) {
-      for (var g = 0; g < glow.length; g++) {
-        var gl = glow[g];
+      for (var g = 0; g < lampGlow.length; g++) {
+        var gl = lampGlow[g];
         gl.y += gl.v;
         gl.x += Math.sin(t * 0.0005 + gl.p) * gl.sway + wind * 0.6;
         if (gl.y > h + 14) { gl.y = -12; gl.x = Math.random() * w; }
@@ -542,13 +543,6 @@
     }
     heroFxStart = startFx;
     heroFxStop = stopFx;
-    function armFx() {
-      setTimeout(startFx, 0);
-    }
-    if (fxOn) {
-      if (document.readyState === "complete") armFx();
-      else window.addEventListener("load", armFx);
-    }
   }
 
 
@@ -702,11 +696,6 @@
       try { ctx.clearRect(0, 0, size.w, size.h); } catch (e) {}
       frame.classList.remove("is-shaking");
     };
-    if (fxOn) {
-      var startSnow = function () { window.__hohFrameSnowStart(); };
-      if ("requestIdleCallback" in window) requestIdleCallback(startSnow, { timeout: 1400 });
-      else setTimeout(startSnow, 700);
-    }
   })();
 
   var form = document.getElementById("inquire-form");
@@ -1250,22 +1239,25 @@
       raf = requestAnimationFrame(tick);
     }
 
-    function start() {
+    function startGlow() {
       if (!fxOn) return;
       resize();
-      if (!sprites.ready && !sprites._loading) {
-        sprites._loading = true;
-        loadSprites(function () {
-          sprites._loading = false;
-          bootActors();
-          if (fxOn && !running) start();
-        });
-        return;
-      }
       if (running) return;
       running = true;
       last = 0;
       raf = requestAnimationFrame(tick);
+    }
+
+    function startLife() {
+      if (!fxOn) return;
+      startGlow();
+      if (sprites.ready || sprites._loading) return;
+      sprites._loading = true;
+      loadSprites(function () {
+        sprites._loading = false;
+        bootActors();
+        if (fxOn) startGlow();
+      });
     }
 
     function stop() {
@@ -1276,7 +1268,8 @@
       try { ctx.clearRect(0, 0, vw, vh); } catch (e) {}
     }
 
-    window.__hohLifeStart = start;
+    window.__hohGlowStart = startGlow;
+    window.__hohLifeStart = startLife;
     window.__hohLifeStop = stop;
     window.addEventListener("resize", function () {
       if (!running && !fxOn) return;
@@ -1290,13 +1283,33 @@
           raf = 0;
         }
       } else if (fxOn) {
-        start();
+        startGlow();
+        if (sprites.ready) startLife();
       }
     });
-    if (fxOn) {
-      if (document.readyState === "complete") setTimeout(start, 40);
-      else window.addEventListener("load", function () { setTimeout(start, 40); });
+  })();
+
+
+  /* r11: stagger post-load motion so TBT stays low without dropping any loops */
+  (function armMotionStaggered() {
+    if (!fxOn) return;
+    function whenLoaded(fn) {
+      if (document.readyState === "complete") fn();
+      else window.addEventListener("load", fn);
     }
+    whenLoaded(function () {
+      setTimeout(function () {
+        if (fxOn && window.__hohGlowStart) window.__hohGlowStart();
+      }, 0);
+      setTimeout(function () {
+        if (!fxOn) return;
+        if (heroFxStart) heroFxStart();
+        if (window.__hohFrameSnowStart) window.__hohFrameSnowStart();
+      }, 80);
+      setTimeout(function () {
+        if (fxOn && window.__hohLifeStart) window.__hohLifeStart();
+      }, 200);
+    });
   })();
 
 })();

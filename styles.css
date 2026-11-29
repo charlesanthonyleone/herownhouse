@@ -1652,22 +1652,14 @@ section, .colophon { scroll-margin-top: calc(var(--frame-top) + var(--mast) + 0.
   height: 100%;
   display: block;
   overflow: visible;
+  transform-origin: 50% 50%;
 }
-.snowmark.is-live {
-  animation: snow-glint 3.4s ease-in-out infinite;
+.snowmark.is-live .snowmark__flakes {
+  animation: snow-breathe 3.4s ease-in-out infinite;
 }
-@keyframes snow-glint {
-  0%, 100% {
-    filter:
-      drop-shadow(0 1px 2px rgba(4, 4, 16, 0.85))
-      drop-shadow(0 0 5px rgba(255, 214, 232, 0.35));
-  }
-  50% {
-    filter:
-      drop-shadow(0 1px 2px rgba(4, 4, 16, 0.85))
-      drop-shadow(0 0 10px rgba(255, 226, 240, 0.95))
-      drop-shadow(0 0 18px rgba(232, 160, 184, 0.55));
-  }
+@keyframes snow-breathe {
+  0%, 100% { opacity: 0.92; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.07); }
 }
 .snowmark__glint {
   position: absolute;
@@ -1695,26 +1687,78 @@ section, .colophon { scroll-margin-top: calc(var(--frame-top) + var(--mast) + 0.
   font-style: italic;
   background-image: repeating-linear-gradient(
     -52deg,
-    #fff7f4 0 0.15em,
-    #c81e4a 0.15em 0.3em
+    #fff7f4 0 0.16em,
+    #c81e4a 0.16em 0.32em
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 1px rgba(20, 6, 12, 0.45)) drop-shadow(0 0 10px rgba(255, 214, 232, 0.18));
+  /* Tight 0-blur wine silhouette + ivory/dark double shadow. No text-stroke:
+     stroke + clip-to-text fills the glyph and swallows the stripes. */
+  filter:
+    drop-shadow(1px 0 0 #5c1530)
+    drop-shadow(-1px 0 0 #5c1530)
+    drop-shadow(0 1px 0 #5c1530)
+    drop-shadow(0 -1px 0 #5c1530)
+    drop-shadow(0 1px 0 #fff8f4)
+    drop-shadow(0 1px 1px rgba(8, 6, 16, 0.72));
 }
 .brand__hoh.cane-letter {
   font-style: normal;
   background-image: repeating-linear-gradient(
     -52deg,
-    #fff8f6 0 0.13em,
-    #c81e4a 0.13em 0.26em
+    #fff8f6 0 0.16em,
+    #c81e4a 0.16em 0.32em
   );
+}
+.hero__season .cane-letter {
+  background-image: repeating-linear-gradient(
+    -52deg,
+    #fff8f4 0 0.17em,
+    #c81e4a 0.17em 0.34em
+  );
+  filter:
+    drop-shadow(1px 0 0 #4a1026)
+    drop-shadow(-1px 0 0 #4a1026)
+    drop-shadow(0 1px 0 #4a1026)
+    drop-shadow(0 -1px 0 #4a1026)
+    drop-shadow(0 1px 0 #fff8f4)
+    drop-shadow(0 1px 1px rgba(8, 6, 16, 0.75));
 }
 .wordmark em.cane-letter {
   font-style: italic;
   font-weight: 500;
+  background-image: repeating-linear-gradient(
+    -52deg,
+    #fff8f4 0 0.14em,
+    #c81e4a 0.14em 0.28em
+  );
+  filter:
+    drop-shadow(1.25px 0 0 #3d0c1f)
+    drop-shadow(-1.25px 0 0 #3d0c1f)
+    drop-shadow(0 1.25px 0 #3d0c1f)
+    drop-shadow(0 -1.25px 0 #3d0c1f)
+    drop-shadow(0 1px 0 #fff8f4)
+    drop-shadow(0 2px 2px rgba(4, 4, 16, 0.85));
+}
+.mast.is-scrolled .brand__hoh.cane-letter {
+  background-image: repeating-linear-gradient(
+    -52deg,
+    #fffaf7 0 0.16em,
+    #7a1430 0.16em 0.32em
+  );
+  filter:
+    drop-shadow(1.15px 0 0 #4a1026)
+    drop-shadow(-1.15px 0 0 #4a1026)
+    drop-shadow(0 1.15px 0 #4a1026)
+    drop-shadow(0 -1.15px 0 #4a1026)
+    drop-shadow(0 1px 0 #fffaf7)
+    drop-shadow(0 1px 1px rgba(80, 16, 36, 0.4));
+}
+.mast.is-scrolled .brand__agency {
+  color: var(--berry-deep);
+  opacity: 1;
 }
 
 .site-frame__bulbs {
@@ -1797,6 +1841,7 @@ section, .colophon { scroll-margin-top: calc(var(--frame-top) + var(--mast) + 0.
 html.fx-off .hero__life,
 html.fx-off .garland-bulb,
 html.fx-off .snowmark__glint { display: none; }
+html.fx-off .snowmark.is-live .snowmark__flakes,
 html.fx-off .snowmark.is-live,
 html.fx-off .garland-bulb i {
   animation: none !important;
