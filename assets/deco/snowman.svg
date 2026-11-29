@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260"><defs><radialGradient id="s" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#FFF2F8"/><stop offset="1" stop-color="#F6CFE0"/></radialGradient><linearGradient id="sc" x1="0" x2="1"><stop offset="0" stop-color="#FF4F9A"/><stop offset="1" stop-color="#C40860"/></linearGradient><radialGradient id="d" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#FBDDEA"/></radialGradient></defs>
+<ellipse cx="110" cy="238" rx="108" ry="26" fill="url(#d)"/>
+<circle cx="110" cy="182" r="56" fill="url(#s)"/>
+<circle cx="110" cy="104" r="40" fill="url(#s)"/>
+<circle cx="110" cy="50" r="31" fill="url(#s)"/>
+<path d="M76 30 Q110 2 144 30" fill="none" stroke="#E01870" stroke-width="5" stroke-linecap="round"/>
+<circle cx="76" cy="40" r="12" fill="#FFB3D1"/><circle cx="144" cy="40" r="12" fill="#FFB3D1"/>
+<circle cx="99" cy="46" r="3.6" fill="#6B0F4A"/><circle cx="121" cy="46" r="3.6" fill="#6B0F4A"/>
+<path d="M110 54 l20 5 -20 4z" fill="#FF8A3D"/>
+<path d="M97 66 q13 8 26 0" fill="none" stroke="#6B0F4A" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="92" cy="60" r="5" fill="#FFB3D1" opacity=".7"/><circle cx="128" cy="60" r="5" fill="#FFB3D1" opacity=".7"/>
+<path d="M72 78 q38 18 76 0 v14 q-38 18 -76 0z" fill="url(#sc)"/>
+<path d="M132 88 l8 46 -16 2 -6 -44z" fill="url(#sc)"/>
+<path d="M126 132 l14 -2 M124 124 l15 -2" stroke="#FFD6E8" stroke-width="2"/>
+<circle cx="110" cy="104" r="4" fill="#D4A45A"/><circle cx="110" cy="124" r="4" fill="#D4A45A"/><circle cx="110" cy="166" r="4.5" fill="#D4A45A"/><circle cx="110" cy="188" r="4.5" fill="#D4A45A"/>
+<path d="M72 102 L30 78 M40 84 l-8 -12 M44 86 l-14 0" stroke="#8A5A3C" stroke-width="4" stroke-linecap="round"/>
+<path d="M148 102 L190 80 M180 85 l8 -12 M176 87 l14 0" stroke="#8A5A3C" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(150 150)"><path d="M0 8 C-14 -8 -22 10 0 10 C22 10 14 -8 0 8z M0 8 C-14 24 -22 6 0 10 C22 14 14 24 0 8z" fill="#FF4F9A"/><circle r="4" cy="9" fill="#C40860"/></g>
+</svg>
