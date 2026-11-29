@@ -147,14 +147,14 @@
   }
   var split = document.querySelector("[data-split-flip]");
   if (split) tabs(".split__tab", split, function (i) { split.setAttribute("data-on", i); });
+  // r17 journey: everything is visible; a scroll-linked progress only highlights steps already on the page
   var journey = document.getElementById("paths");
-  if (journey) {
-    var her = journey.querySelector(".meter__her"), hn = journey.querySelector(".meter__hn"), on = journey.querySelector(".meter__on");
-    tabs(".steps__tab", journey, function (i, t) {
-      var v = +t.getAttribute("data-her");
-      if (her) her.style.setProperty("--her", v + "%");
-      if (hn) hn.textContent = v; if (on) on.textContent = 100 - v;
-    });
+  if (journey && "IntersectionObserver" in window) {
+    var steps = journey.querySelectorAll(".flow__step, .pcard");
+    var sio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("is-lit"); });
+    }, { rootMargin: "0px 0px -18% 0px", threshold: 0.2 });
+    for (var si = 0; si < steps.length; si++) sio.observe(steps[si]);
   }
   // rose-gold card tilt
   var card = document.querySelector("[data-tilt] .card3d__in");
@@ -492,11 +492,14 @@
   }
 
   function buildLetter(data) {
-    var path = data.path === "house"
-      ? "The House & rotating vetted private residences (20% Her / 80% House, ready to be housed or already established)"
-      : (data.path === "streaming-business"
-        ? "Other Applicant (Streaming & Business Only, No Adult Content)"
-        : "Onboarding & Managed Coaching (20% Her / 80% House when managed, from my own space)");
+    var paths = {
+      independent: "Opening Consulting (80% Her / 20% House). Pose help, setup, brand and name, marketing and advertising. No chatting, curating, directing, or trips in this phase.",
+      house: "The Pride and the ladies' network, after the opening consulting phase (opening split 80% Her / 20% House; any later full-service arrangement set in writing).",
+      education: "Education at my own pace, with tutoring, after the opening consulting phase (opening split 80% Her / 20% House).",
+      semi: "Semi-signed and open to signing elsewhere, after the opening consulting phase (opening split 80% Her / 20% House).",
+      "streaming-business": "Other Applicant (Streaming & Business Only, No Adult Content)"
+    };
+    var path = paths[data.path] || paths.independent;
     var specs = data.specialties && data.specialties.length
       ? data.specialties.join(", ")
       : "None selected, described in the letter";
@@ -513,8 +516,8 @@
       "",
       "I confirm I am 18 or older.",
       "I understand this is an inquiry, not an offer of representation.",
-      "I will eventually be ready to pursue my education (high school/GED, self-paced college, or a full degree), at my own pace.",
-      "I am an animal lover willing to care for a receptive pet (a cat, a dog, or a lizard) upon entering Step 2 / moving in."
+      data.education ? "I would like to get my education one day (a diploma or GED, self-paced college, or a full degree), at my own pace." : null,
+      data.pet ? "If I join The Pride and move in, I am an animal lover ready to care for a receptive pet (a cat, a dog, or a lizard)." : null
     ].filter(function (line) { return line !== null; }).join("\n");
   }
 
@@ -573,19 +576,18 @@
     }
     if (!age.checked) { showError("You must confirm you are 18 or older."); age.focus(); return; }
     if (!notOffer.checked) { showError("Please confirm you understand this is an inquiry, not an offer."); notOffer.focus(); return; }
-    if (!education || !education.checked) { showError("Please confirm you will eventually be ready to pursue your education. This part is required."); education && education.focus(); return; }
-    if (!pet || !pet.checked) { showError("Please confirm you are an animal lover willing to care for a receptive pet upon entering Step 2 / moving in. This part is required."); pet && pet.focus(); return; }
 
     if (pathEl.value === "streaming-business") specialties = [];
 
     var body = buildLetter({
       name: name, email: email, city: city, invite: invite,
-      letter: letter, samples: samples, path: pathEl.value, specialties: specialties
+      letter: letter, samples: samples, path: pathEl.value, specialties: specialties,
+      education: !!(education && education.checked), pet: !!(pet && pet.checked)
     });
     var subject = invite
       ? "HerOwnHouse invite: " + name
       : (pathEl.value === "house"
-        ? "HerOwnHouse waitlist: " + name
+        ? "HerOwnHouse Pride inquiry: " + name
         : (pathEl.value === "streaming-business"
           ? "HerOwnHouse streaming & business inquiry: " + name
           : "HerOwnHouse inquiry: " + name));
