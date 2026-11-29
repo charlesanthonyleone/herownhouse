@@ -31,9 +31,11 @@
     if (fxOn) {
       if (heroFxStart) heroFxStart();
       if (window.__hohFrameSnowStart) window.__hohFrameSnowStart();
+      if (window.__hohLifeStart) window.__hohLifeStart();
     } else {
       if (heroFxStop) heroFxStop();
       if (window.__hohFrameSnowStop) window.__hohFrameSnowStop();
+      if (window.__hohLifeStop) window.__hohLifeStop();
       if (vista) vista.style.transform = "";
       if (glow) glow.style.transform = "";
     }
@@ -75,7 +77,7 @@
     });
   }
 
-  var mark = document.querySelector(".keymark");
+  var mark = document.querySelector(".snowmark");
   if (mark) mark.classList.add("is-live");
 
   var reveals = document.querySelectorAll(".reveal");
@@ -857,4 +859,444 @@
       }
     });
   }
+
+  /* r10: photoreal far-distance skier + Santa jet-ski loops on the hero */
+  (function initHeroLife() {
+    var vista = document.querySelector(".hero__vista");
+    var canvas = document.querySelector(".hero__life");
+    if (!vista || !canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d", { alpha: true });
+    var raf = 0, running = false, last = 0, vw = 0, vh = 0, dpr = 1;
+    var sprites = { skiers: [], santaRide: null, santaJump: null, ready: false };
+    var skiers = [];
+    var santa = null;
+    var spray = [];
+    var trailPulse = 0;
+
+    var SKI_DOWN = [
+      [0.800, 0.452],
+      [0.808, 0.465],
+      [0.814, 0.476],
+      [0.820, 0.488],
+      [0.824, 0.496]
+    ];
+    var SKI_UP = [
+      [0.824, 0.496],
+      [0.816, 0.482],
+      [0.808, 0.468],
+      [0.802, 0.458],
+      [0.800, 0.452]
+    ];
+    var FIRE = [0.824, 0.496];
+    var LAKE = [
+      [0.448, 0.572],
+      [0.500, 0.568],
+      [0.545, 0.574],
+      [0.588, 0.584]
+    ];
+    var TRAIL = [
+      [0.070, 0.890],
+      [0.125, 0.874],
+      [0.185, 0.866],
+      [0.255, 0.860],
+      [0.330, 0.862],
+      [0.410, 0.864],
+      [0.490, 0.860],
+      [0.560, 0.858],
+      [0.630, 0.872]
+    ];
+    var WINDOWS = [
+      [0.102, 0.695],
+      [0.225, 0.678],
+      [0.352, 0.700],
+      [0.492, 0.682],
+      [0.618, 0.688],
+      [0.780, 0.498],
+      [0.870, 0.675],
+      [0.905, 0.660]
+    ];
+
+    function loadImg(src) {
+      return new Promise(function (resolve) {
+        var im = new Image();
+        im.onload = function () { resolve(im); };
+        im.onerror = function () { resolve(null); };
+        im.src = src;
+      });
+    }
+
+    function loadSprites(done) {
+      var paths = [];
+      var i;
+      for (i = 0; i < 5; i++) paths.push("assets/img/sprites/skier-" + i + ".webp");
+      paths.push("assets/img/sprites/santa-0.webp", "assets/img/sprites/santa-1.webp");
+      Promise.all(paths.map(loadImg)).then(function (imgs) {
+        sprites.skiers = imgs.slice(0, 5).filter(Boolean);
+        sprites.santaRide = imgs[5];
+        sprites.santaJump = imgs[6] || imgs[5];
+        sprites.ready = sprites.skiers.length > 0 && !!sprites.santaRide;
+        if (done) done();
+      });
+    }
+
+    function lerpPath(pts, t) {
+      if (t <= 0) return { x: pts[0][0], y: pts[0][1], dx: pts[1][0] - pts[0][0], dy: pts[1][1] - pts[0][1] };
+      if (t >= 1) {
+        var n = pts.length;
+        return { x: pts[n - 1][0], y: pts[n - 1][1], dx: pts[n - 1][0] - pts[n - 2][0], dy: pts[n - 1][1] - pts[n - 2][1] };
+      }
+      var p = t * (pts.length - 1);
+      var i = Math.floor(p);
+      var f = p - i;
+      var a = pts[i], b = pts[Math.min(i + 1, pts.length - 1)];
+      // smoothstep
+      var s = f * f * (3 - 2 * f);
+      return { x: a[0] + (b[0] - a[0]) * s, y: a[1] + (b[1] - a[1]) * s, dx: b[0] - a[0], dy: b[1] - a[1] };
+    }
+
+    function coverMap(nx, ny) {
+      var iw = 1280, ih = 720;
+      var ox = 0.5;
+      var oy = window.matchMedia("(max-width: 900px)").matches ? 0.5 : 0.66;
+      var scale = Math.max(vw / iw, vh / ih);
+      var dw = iw * scale, dh = ih * scale;
+      var dx = (vw - dw) * ox;
+      var dy = (vh - dh) * oy;
+      var k = window.matchMedia("(max-width: 900px)").matches ? 1 : 1.04;
+      var cx = vw * 0.5, cy = vh * 0.7;
+      var x = dx + nx * dw;
+      var y = dy + ny * dh;
+      return {
+        x: cx + (x - cx) * k,
+        y: cy + (y - cy) * k,
+        s: scale * k
+      };
+    }
+
+    function resize() {
+      var r = vista.getBoundingClientRect();
+      vw = Math.max(1, r.width);
+      vh = Math.max(1, r.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (window.matchMedia("(max-width: 700px)").matches) dpr = Math.min(dpr, 1.5);
+      canvas.width = Math.round(vw * dpr);
+      canvas.height = Math.round(vh * dpr);
+      canvas.style.width = vw + "px";
+      canvas.style.height = vh + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function bootActors() {
+      var mobile = window.matchMedia("(max-width: 700px)").matches;
+      var count = Math.min(sprites.skiers.length, mobile ? 3 : 5);
+      skiers = [];
+      var i;
+      for (i = 0; i < count; i++) {
+        skiers.push({
+          img: sprites.skiers[i % sprites.skiers.length],
+          // stagger so they never clump
+          t0: (i / count) * 0.82,
+          period: 22 + i * 1.7,
+          phase: "down"
+        });
+      }
+      santa = {
+        t0: 0.1,
+        period: 18.5,
+        jumpAt: [0.28, 0.72]
+      };
+    }
+
+    function cycleT(t0, period, now) {
+      var x = (now / 1000 / period + t0) % 1;
+      if (x < 0) x += 1;
+      return x;
+    }
+
+    function emit(x, y, opts) {
+      if (spray.length > 90) spray.splice(0, spray.length - 80);
+      spray.push({
+        x: x,
+        y: y,
+        vx: opts.vx || 0,
+        vy: opts.vy || 0,
+        life: opts.life || 0.45,
+        age: 0,
+        r: opts.r || 1.1,
+        c: opts.c || "rgba(255,255,255,0.85)"
+      });
+    }
+
+    function drawSprite(img, x, y, w, flip, rot, alpha) {
+      if (!img || !img.width) return;
+      var h = w * (img.height / img.width);
+      ctx.save();
+      ctx.globalAlpha = alpha == null ? 1 : alpha;
+      ctx.translate(x, y);
+      if (rot) ctx.rotate(rot);
+      if (flip) ctx.scale(-1, 1);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, -w / 2, -h * 0.72, w, h);
+      ctx.restore();
+    }
+
+    function drawFire(now) {
+      var p = coverMap(FIRE[0], FIRE[1]);
+      var flick = 0.65 + 0.35 * Math.sin(now * 0.007) * 0.5 + 0.35 * Math.sin(now * 0.013 + 1.2) * 0.5;
+      var rad = 10 * p.s * (0.85 + flick * 0.25);
+      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
+      g.addColorStop(0, "rgba(255, 210, 140, " + (0.55 * flick) + ")");
+      g.addColorStop(0.4, "rgba(255, 140, 70, " + (0.28 * flick) + ")");
+      g.addColorStop(1, "rgba(255, 80, 40, 0)");
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawWindows(now) {
+      var i, p, pulse, rad, g;
+      for (i = 0; i < WINDOWS.length; i++) {
+        p = coverMap(WINDOWS[i][0], WINDOWS[i][1]);
+        pulse = 0.72 + 0.28 * Math.sin(now * 0.0016 + i * 0.9);
+        rad = (9 + (i % 3)) * p.s * 0.55;
+        g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
+        g.addColorStop(0, "rgba(255, 214, 150, " + (0.22 * pulse) + ")");
+        g.addColorStop(1, "rgba(255, 170, 80, 0)");
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawTrail(now) {
+      var i, p, pulse, rad;
+      for (i = 0; i < TRAIL.length; i++) {
+        p = coverMap(TRAIL[i][0], TRAIL[i][1]);
+        pulse = 0.55 + 0.45 * Math.sin(now * 0.0032 + i * 0.7);
+        rad = 3.1 * p.s * (0.75 + pulse * 0.4);
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * 2.2);
+        g.addColorStop(0, "rgba(255, 255, 255, " + (0.85 * pulse) + ")");
+        g.addColorStop(0.35, "rgba(255, 70, 90, " + (0.7 * pulse) + ")");
+        g.addColorStop(1, "rgba(255, 80, 100, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = pulse > 0.7 ? "#fff8f6" : "#e11d48";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(1.4, rad * 0.45), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function stepSkiers(now, dt) {
+      var i, s, cyc, pos, pt, flip, w, moving, dirX;
+      for (i = 0; i < skiers.length; i++) {
+        s = skiers[i];
+        cyc = cycleT(s.t0, s.period, now);
+        // 0–0.48 descend, 0.48–0.64 warm, 0.64–1 ascend
+        moving = true;
+        if (cyc < 0.48) {
+          pos = lerpPath(SKI_DOWN, cyc / 0.48);
+          flip = true; // path goes left
+        } else if (cyc < 0.64) {
+          pos = { x: FIRE[0] + Math.sin(now * 0.001 + i) * 0.004, y: FIRE[1] + 0.002, dx: -0.01, dy: 0 };
+          flip = (i % 2) === 0;
+          moving = false;
+        } else {
+          pos = lerpPath(SKI_UP, (cyc - 0.64) / 0.36);
+          flip = false;
+        }
+        pt = coverMap(pos.x, pos.y);
+        w = 9.0 * pt.s;
+        if (w < 7) w = 7;
+        if (w > 14) w = 14;
+        ctx.save();
+        ctx.globalAlpha = 0.28;
+        ctx.fillStyle = "rgba(18, 16, 28, 0.45)";
+        ctx.beginPath();
+        ctx.ellipse(pt.x, pt.y + 1.2, w * 0.38, Math.max(1.1, w * 0.09), 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        drawSprite(s.img, pt.x, pt.y, w, flip, 0, 0.96);
+        if (moving) {
+          dirX = flip ? 1 : -1; // spray behind
+          if (Math.random() < 0.65) {
+            emit(pt.x + dirX * w * 0.28, pt.y + w * 0.18, {
+              vx: dirX * (8 + Math.random() * 10) / 60,
+              vy: (2 + Math.random() * 6) / 60,
+              life: 0.38 + Math.random() * 0.2,
+              r: 0.7 + Math.random() * 1.1,
+              c: "rgba(255,255,255,0.8)"
+            });
+          }
+        }
+      }
+    }
+
+    function inJump(cyc, jumps, width) {
+      var j, d;
+      width = width || 0.055;
+      for (j = 0; j < jumps.length; j++) {
+        d = cyc - jumps[j];
+        if (d >= 0 && d <= width) return d / width;
+      }
+      return -1;
+    }
+
+    function stepSanta(now, dt) {
+      if (!santa) return;
+      var cyc = cycleT(santa.t0, santa.period, now);
+      var goingRight, t, pos, pt, w, flip, img, rot, jump, lift, sternX, sternY;
+      // 0–0.5 out to the right, 0.5–1 back
+      if (cyc < 0.5) {
+        t = cyc / 0.5;
+        goingRight = true;
+      } else {
+        t = 1 - (cyc - 0.5) / 0.5;
+        goingRight = false;
+      }
+      pos = lerpPath(LAKE, t);
+      pt = coverMap(pos.x, pos.y);
+      w = 26 * pt.s;
+      if (w < 18) w = 18;
+      if (w > 40) w = 40;
+      flip = !goingRight;
+      img = sprites.santaRide;
+      rot = 0;
+      jump = inJump(cyc, santa.jumpAt, 0.07);
+      lift = 0;
+      if (jump >= 0) {
+        // smooth arc
+        var arc = Math.sin(jump * Math.PI);
+        lift = arc * 16 * pt.s;
+        rot = (goingRight ? -1 : 1) * arc * 0.22;
+        img = sprites.santaJump || img;
+        if (jump > 0.82) {
+          // landing spray
+          emit(pt.x, pt.y + w * 0.12, {
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: -0.15 - Math.random() * 0.2,
+            life: 0.5,
+            r: 1.2 + Math.random() * 1.6,
+            c: "rgba(230,245,255,0.8)"
+          });
+        }
+      }
+      drawSprite(img, pt.x, pt.y - lift, w, flip, rot, 1);
+      if (jump < 0) {
+        sternX = pt.x + (flip ? 1 : -1) * w * 0.42;
+        sternY = pt.y + w * 0.12;
+        if (Math.random() < 0.85) {
+          emit(sternX, sternY, {
+            vx: (flip ? 0.25 : -0.25) + (Math.random() - 0.5) * 0.15,
+            vy: (Math.random() - 0.4) * 0.12,
+            life: 0.55 + Math.random() * 0.25,
+            r: 0.9 + Math.random() * 1.6,
+            c: "rgba(235,248,255,0.75)"
+          });
+        }
+      }
+    }
+
+    function stepSpray(dt) {
+      var i, p, a;
+      for (i = spray.length - 1; i >= 0; i--) {
+        p = spray[i];
+        p.age += dt;
+        if (p.age >= p.life) {
+          spray.splice(i, 1);
+          continue;
+        }
+        p.x += p.vx * 60 * dt;
+        p.y += p.vy * 60 * dt;
+        p.vy += 0.12 * dt;
+        a = 1 - p.age / p.life;
+        ctx.globalAlpha = a * 0.85;
+        ctx.fillStyle = p.c;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * (0.7 + a * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function tick(now) {
+      if (!running) return;
+      if (!last) last = now;
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      ctx.clearRect(0, 0, vw, vh);
+      drawWindows(now);
+      drawTrail(now);
+      drawFire(now);
+      if (sprites.ready) {
+        stepSkiers(now, dt);
+        stepSanta(now, dt);
+        stepSpray(dt);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function start() {
+      if (!fxOn) return;
+      resize();
+      if (!sprites.ready && !sprites._loading) {
+        sprites._loading = true;
+        loadSprites(function () {
+          sprites._loading = false;
+          bootActors();
+          if (fxOn && !running) start();
+        });
+        return;
+      }
+      if (running) return;
+      running = true;
+      last = 0;
+      raf = requestAnimationFrame(tick);
+    }
+
+    function stop() {
+      running = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      spray = [];
+      try { ctx.clearRect(0, 0, vw, vh); } catch (e) {}
+    }
+
+    window.__hohLifeStart = start;
+    window.__hohLifeStop = stop;
+    window.addEventListener("resize", function () {
+      if (!running && !fxOn) return;
+      resize();
+    }, { passive: true });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        if (running) {
+          running = false;
+          if (raf) cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      } else if (fxOn) {
+        start();
+      }
+    });
+    if (fxOn) {
+      if (document.readyState === "complete") setTimeout(start, 40);
+      else window.addEventListener("load", function () { setTimeout(start, 40); });
+    }
+  })();
+
 })();

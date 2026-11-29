@@ -60,21 +60,48 @@ document.documentElement.classList.add('has-js');
   </div>
 
 
-  <header class="mast">
+    <div class="site-frame__bulbs" aria-hidden="true">
+    <span class="garland-bulb garland-bulb--pink" style="left:7.2%;--drop:1.15rem"><i></i></span>
+    <span class="garland-bulb garland-bulb--gold" style="left:15.5%;--drop:1.55rem"><i></i></span>
+    <span class="garland-bulb garland-bulb--rose" style="left:24.0%;--drop:1.3rem"><i></i></span>
+    <span class="garland-bulb garland-bulb--gold" style="left:32.8%;--drop:1.8rem"><i></i></span>
+    <span class="garland-bulb garland-bulb--pink" style="left:41.2%;--drop:1.25rem"><i></i></span>
+    <span class="garland-bulb garland-bulb--mint" style="left:50.0%;--drop:1.65rem"><i></i></span>
+    <span class="garland-bulb garland-bulb--gold" style="left:58.6%;--drop:1.4rem"><i></i></span>
+    <span class="garland-bulb garland-bulb--rose" style="left:67.2%;--drop:1.75rem"><i></i></span>
+    <span class="garland-bulb garland-bulb--pink" style="left:76.0%;--drop:1.2rem"><i></i></span>
+    <span class="garland-bulb garland-bulb--gold" style="left:84.8%;--drop:1.6rem"><i></i></span>
+    <span class="garland-bulb garland-bulb--pink" style="left:92.6%;--drop:1.35rem"><i></i></span>
+  </div>
+
+<header class="mast">
     <a class="brand" href="#top">
-      <svg class="keymark" viewBox="0 0 32 40" aria-hidden="true" focusable="false">
-        <path class="keymark__bow" d="M9.4 6.1 C5.2 3.2 2.1 6.8 5.6 9.3 C7.4 10.7 11.2 10.2 13.4 8.3 C11.4 7.7 10.3 7.1 9.4 6.1Z"/>
-        <path class="keymark__bow" d="M22.6 6.1 C26.8 3.2 29.9 6.8 26.4 9.3 C24.6 10.7 20.8 10.2 18.6 8.3 C20.6 7.7 21.7 7.1 22.6 6.1Z"/>
-        <ellipse class="keymark__bow" cx="16" cy="8.15" rx="2.15" ry="1.65"/>
-        <path class="keymark__bow" d="M14.3 9.1 L11 14.3 L15.3 10.8Z"/>
-        <path class="keymark__bow" d="M17.7 9.1 L21 14.3 L16.7 10.8Z"/>
-        <path class="keymark__heart" fill-rule="evenodd" d="M16 22.2 C16 22.2 7.1 15.8 7.1 11.7 C7.1 9.4 9 8.1 11.3 8.1 C13.1 8.1 14.6 9.1 16 10.9 C17.4 9.1 18.9 8.1 20.7 8.1 C23 8.1 24.9 9.4 24.9 11.7 C24.9 15.8 16 22.2 16 22.2Z M16 12.7 A1.2 1.2 0 1 0 16.01 12.7Z M15.25 13.5 L16 17.1 L16.75 13.5Z"/>
-        <path class="keymark__draw" d="M16 21.4 V35.2"/>
-        <path class="keymark__draw" d="M16 25.2 H21.3 V26.7 H16"/>
-        <path class="keymark__draw" d="M16 28.3 H20.2 V29.8 H16"/>
-        <path class="keymark__draw" d="M16 31.4 H18.8 V32.9 H16"/>
-      </svg>
-      <span class="brand__name">HerOwnHouse</span>
+      <span class="snowmark" aria-hidden="true">
+        <svg class="snowmark__flakes" viewBox="0 0 32 32" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="1.35" d="M16 3.2 V28.8"/>
+            <path stroke-width="1.35" d="M3.2 16 H28.8"/>
+            <path stroke-width="1.25" d="M6.4 6.4 L25.6 25.6"/>
+            <path stroke-width="1.25" d="M25.6 6.4 L6.4 25.6"/>
+            <path stroke-width="1.15" d="M16 6.6 L18.3 8.8 L16 10.2 L13.7 8.8 Z"/>
+            <path stroke-width="1.15" d="M16 25.4 L18.3 23.2 L16 21.8 L13.7 23.2 Z"/>
+            <path stroke-width="1.15" d="M6.6 16 L8.8 13.7 L10.2 16 L8.8 18.3 Z"/>
+            <path stroke-width="1.15" d="M25.4 16 L23.2 13.7 L21.8 16 L23.2 18.3 Z"/>
+            <path stroke-width="1.05" d="M9.2 7.8 L11.1 9.1"/>
+            <path stroke-width="1.05" d="M22.8 7.8 L20.9 9.1"/>
+            <path stroke-width="1.05" d="M9.2 24.2 L11.1 22.9"/>
+            <path stroke-width="1.05" d="M22.8 24.2 L20.9 22.9"/>
+          </g>
+          <circle class="snowmark__heart" cx="16" cy="16" r="2.15" fill="currentColor" fill-opacity="0.35"/>
+        </svg>
+        <i class="snowmark__glint" style="left:22%;top:18%"></i>
+        <i class="snowmark__glint" style="left:70%;top:28%"></i>
+        <i class="snowmark__glint" style="left:48%;top:72%"></i>
+      </span>
+      <span class="brand__lockup">
+        <span class="brand__hoh cane-letter">HoH</span>
+        <span class="brand__agency">Agency</span>
+      </span>
     </a>
     <div class="mast__end">
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -117,6 +144,7 @@ document.documentElement.classList.add('has-js');
                fetchpriority="high"
                decoding="async">
         </picture>
+        <canvas class="hero__life" aria-hidden="true"></canvas>
       </div>
       <div class="hero__aurora" aria-hidden="true"></div>
       <div class="hero__glow" aria-hidden="true"></div>
@@ -124,9 +152,9 @@ document.documentElement.classList.add('has-js');
       <div class="hero__wash" aria-hidden="true"></div>
       <div class="hero__stage">
         <div class="hero__copy">
-          <p class="hero__season">Opening Up Mrs. Claus’s Workshop<br>Looking for Elves</p>
+          <p class="hero__season">Opening Up Mrs. Claus’s Workshop<br>Looking for <span class="cane-letter">Elves</span></p>
           <p class="hero__kicker">Mrs. Claus’s Village at the North Pole</p>
-          <h1 class="wordmark">Her <em>Own</em> House</h1>
+          <h1 class="wordmark">Her <em class="cane-letter">Own</em> House</h1>
           <p class="lede">Those who join are paid for their work. Every path is aimed at real independence — a house in her name.</p>
           <p class="hero__rule">Massive Christmas shoots are underway. We don’t normally accept applicants. This is a short, limited window.</p>
           <p class="whisper">Be a HoH.</p>

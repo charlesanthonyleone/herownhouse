@@ -887,7 +887,7 @@ html.fx-off .mark::before { display: none; }
       linear-gradient(to top, rgba(8, 8, 28, 0.82) 0%, rgba(8, 8, 28, 0.0) 58%),
       linear-gradient(to right, rgba(6, 8, 28, 0.18) 0%, transparent 42%);
   }
-  .hero__fx, .hero__aurora, .hero__glow, .hero__wash, .hero__trim {
+  .hero__fx, .hero__life, .hero__aurora, .hero__glow, .hero__wash, .hero__trim {
     position: absolute;
   }
   .motif__art, .step__art, .control__art, .pillars__art { min-height: 0; aspect-ratio: 16 / 10; }
@@ -1613,4 +1613,213 @@ section, .colophon { scroll-margin-top: calc(var(--frame-top) + var(--mast) + 0.
     left: 0;
     right: 0;
   }
+}
+
+
+/* —— r10: snowflake lockup, candy-cane lettering, hanging bulbs, life loops —— */
+.brand__lockup {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.08rem;
+  line-height: 1;
+}
+.brand__hoh {
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 0.95;
+}
+.brand__agency {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.snowmark {
+  position: relative;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: 0 0 auto;
+  color: var(--gold-lite);
+  filter:
+    drop-shadow(0 1px 2px rgba(4, 4, 16, 0.85))
+    drop-shadow(0 0 7px rgba(255, 214, 232, 0.45));
+}
+.snowmark__flakes {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.snowmark.is-live {
+  animation: snow-glint 3.4s ease-in-out infinite;
+}
+@keyframes snow-glint {
+  0%, 100% {
+    filter:
+      drop-shadow(0 1px 2px rgba(4, 4, 16, 0.85))
+      drop-shadow(0 0 5px rgba(255, 214, 232, 0.35));
+  }
+  50% {
+    filter:
+      drop-shadow(0 1px 2px rgba(4, 4, 16, 0.85))
+      drop-shadow(0 0 10px rgba(255, 226, 240, 0.95))
+      drop-shadow(0 0 18px rgba(232, 160, 184, 0.55));
+  }
+}
+.snowmark__glint {
+  position: absolute;
+  width: 0.38rem;
+  height: 0.38rem;
+  margin: -0.19rem 0 0 -0.19rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 40%, transparent 70%);
+  pointer-events: none;
+  animation: glint-twinkle 2.6s ease-in-out infinite;
+}
+.snowmark__glint:nth-child(3) { animation-delay: 0.7s; }
+.snowmark__glint:nth-child(4) { animation-delay: 1.5s; }
+@keyframes glint-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  45% { opacity: 1; transform: scale(1.15); }
+  60% { opacity: 0.2; transform: scale(0.7); }
+}
+.mast.is-scrolled .snowmark {
+  color: var(--gold);
+  filter: drop-shadow(0 0 6px rgba(255, 200, 220, 0.35));
+}
+
+.cane-letter {
+  font-style: italic;
+  background-image: repeating-linear-gradient(
+    -52deg,
+    #fff7f4 0 0.15em,
+    #c81e4a 0.15em 0.3em
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(20, 6, 12, 0.45)) drop-shadow(0 0 10px rgba(255, 214, 232, 0.18));
+}
+.brand__hoh.cane-letter {
+  font-style: normal;
+  background-image: repeating-linear-gradient(
+    -52deg,
+    #fff8f6 0 0.13em,
+    #c81e4a 0.13em 0.26em
+  );
+}
+.wordmark em.cane-letter {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.site-frame__bulbs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--frame-top) + 2.35rem);
+  z-index: 59;
+  pointer-events: none;
+  overflow: visible;
+}
+.garland-bulb {
+  position: absolute;
+  top: calc(var(--frame-top) - 1.2rem);
+  width: 0.85rem;
+  height: calc(var(--drop) + 0.95rem);
+  transform: translateX(-50%);
+}
+.garland-bulb::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: var(--drop);
+  background: linear-gradient(#6a4a32, #d4b07a);
+  transform: translateX(-50%);
+}
+.garland-bulb i {
+  position: absolute;
+  left: 50%;
+  top: var(--drop);
+  width: 0.62rem;
+  height: 0.86rem;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 50% 50% / 44% 44% 56% 56%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85), transparent 42%),
+    radial-gradient(circle at 50% 100%, rgba(0, 0, 0, 0.18), transparent 55%),
+    var(--bulb, #ff8eb0);
+  box-shadow:
+    0 0 8px var(--bulb, #ff8eb0),
+    0 0 16px color-mix(in srgb, var(--bulb, #ff8eb0) 70%, transparent),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.18);
+  animation: bulb-glow 2.6s ease-in-out infinite;
+}
+.garland-bulb i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.18rem;
+  width: 0.28rem;
+  height: 0.2rem;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: linear-gradient(#d8c090, #8a6a40);
+}
+.garland-bulb--pink { --bulb: #ff8eb8; }
+.garland-bulb--gold { --bulb: #ffd27a; }
+.garland-bulb--rose { --bulb: #ff6b8a; }
+.garland-bulb--mint { --bulb: #b8f0d4; }
+.garland-bulb:nth-child(odd) i { animation-delay: 0.6s; }
+.garland-bulb:nth-child(3n) i { animation-delay: 1.3s; }
+@keyframes bulb-glow {
+  0%, 100% { filter: brightness(0.92); opacity: 0.88; }
+  50% { filter: brightness(1.18); opacity: 1; }
+}
+
+.hero__life {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+html.fx-off .hero__life,
+html.fx-off .garland-bulb,
+html.fx-off .snowmark__glint { display: none; }
+html.fx-off .snowmark.is-live,
+html.fx-off .garland-bulb i {
+  animation: none !important;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.fx-off .hero__aurora,
+  html.fx-off .hero__glow,
+  html.fx-off .hero__vista img {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .garland-bulb { transform: translateX(-50%) scale(0.82); transform-origin: top center; }
+  .brand__hoh { font-size: 1.12rem; }
+  .brand__agency { font-size: 0.52rem; letter-spacing: 0.28em; }
+  .snowmark { width: 1.9rem; height: 1.9rem; }
+}
+
+/* A slightly lusher rose wash on page chrome — angelic, not neon */
+:root {
+  --gum: #ff86b8;
+  --ivory: #ffeaf3;
 }
