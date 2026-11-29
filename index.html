@@ -2,108 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>HerOwnHouse — Opening Up Mrs. Claus’s Workshop, looking for Elves</title>
   <meta name="description" content="HerOwnHouse is an adult creator incubator in Mrs. Claus’s Village at the North Pole. Massive Christmas shoots are underway. Built to help you earn privately — from the Naughty List to the Nice List — aimed at independence within a year, with objective milestones defined in writing. No earnings or timeline are guaranteed.">
-  <meta name="theme-color" content="#ff7eb3">
+  <meta name="theme-color" content="#0f1a36">
   <meta property="og:title" content="HerOwnHouse">
   <meta property="og:description" content="Massive Christmas shoots, now. Built to help you earn privately. From the Naughty List to the Nice List — aimed at independence within a year. No earnings or timeline are guaranteed.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/village-1280.jpg">
+  <meta property="og:image" content="assets/img/estate-1280.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch.png">
   <link rel="preload" href="assets/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/cormorant-500i.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/village-800.webp" type="image/webp" media="(max-width: 800px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/img/village-1280.webp" type="image/webp" media="(min-width: 801px)" fetchpriority="high">
+  <link rel="preload" href="assets/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" imagesrcset="assets/img/estate-m-540.webp 540w, assets/img/estate-m-720.webp 720w, assets/img/estate-m-864.webp 864w" imagesizes="100vw" type="image/webp" media="(max-width: 699px)" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="assets/img/estate-800.webp 800w, assets/img/estate-1280.webp 1280w, assets/img/estate-1920.webp 1920w" imagesizes="100vw" type="image/webp" media="(min-width: 700px)" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
+  <script>
+  document.documentElement.classList.add('has-js');
+  (function () {
+    try {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var saved = null;
+      try { saved = localStorage.getItem('hoh-fx'); } catch (e1) {}
+      var on = saved === 'on' ? true : saved === 'off' ? false : !reduce;
+      document.documentElement.classList.toggle('fx-off', !on);
+      document.documentElement.classList.toggle('fx-on', on);
+    } catch (e) {}
+  })();
+  </script>
 </head>
-<script>
-document.documentElement.classList.add('has-js');
-(function () {
-  try {
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var saved = null;
-    try { saved = localStorage.getItem('hoh-fx'); } catch (e1) {}
-    var on = saved === 'on' ? true : saved === 'off' ? false : !reduce;
-    document.documentElement.classList.toggle('fx-off', !on);
-    document.documentElement.classList.toggle('fx-on', on);
-  } catch (e) {}
-})();
-</script>
 <body>
   <a class="skip" href="#content">Skip to content</a>
 
-  <div class="site-frame" id="site-frame" aria-hidden="true">
-      <div class="site-frame__rail site-frame__rail--top">
-        <div class="site-frame__tiles"></div>
-      </div>
-      <div class="site-frame__rail site-frame__rail--right">
-        <div class="site-frame__rot">
-        <div class="site-frame__tiles"></div>
-        </div>
-      </div>
-      <div class="site-frame__rail site-frame__rail--bottom">
-        <div class="site-frame__tiles"></div>
-      </div>
-      <div class="site-frame__rail site-frame__rail--left">
-        <div class="site-frame__rot">
-        <div class="site-frame__tiles"></div>
-        </div>
-      </div>
-      <img class="site-frame__corner site-frame__corner--tl" src="assets/img/pine-garland-corner.webp" width="700" height="604" alt="" decoding="async">
-      <img class="site-frame__corner site-frame__corner--tr" src="assets/img/pine-garland-corner.webp" width="700" height="604" alt="" decoding="async">
-      <img class="site-frame__corner site-frame__corner--bl" src="assets/img/pine-garland-corner.webp" width="700" height="604" alt="" decoding="async">
-      <img class="site-frame__corner site-frame__corner--br" src="assets/img/pine-garland-corner.webp" width="700" height="604" alt="" decoding="async">
-    <canvas class="site-frame__fx" aria-hidden="true"></canvas>
+  <div class="portico" id="portico" aria-hidden="true">
+    <div class="pillar pillar--smooth">
+      <img class="pillar__cap" src="assets/img/pillar-smooth-cap.webp" width="260" height="349" alt="" decoding="async">
+      <div class="pillar__shaft"></div>
+      <img class="pillar__base" src="assets/img/pillar-smooth-base.webp" width="260" height="263" alt="" decoding="async">
+    </div>
+    <div class="pillar pillar--fluted">
+      <img class="pillar__cap" src="assets/img/pillar-fluted-cap.webp" width="260" height="338" alt="" decoding="async">
+      <div class="pillar__shaft"></div>
+      <img class="pillar__base" src="assets/img/pillar-fluted-base.webp" width="260" height="345" alt="" decoding="async">
+    </div>
+    <div class="garland">
+      <span class="bough" style="--x:2%;--f:0.000;--r:3.2deg;--s:1.04;--fl:1;--d:-4.7s"><img src="assets/img/bough-720.webp" srcset="assets/img/bough-360.webp 360w, assets/img/bough-720.webp 720w" sizes="(max-width: 767px) 170px, 330px" width="720" height="173" alt="" decoding="async"></span>
+      <span class="bough" style="--x:13.5%;--f:0.422;--r:0.4deg;--s:0.90;--fl:-1;--d:-2.6s"><img src="assets/img/bough-720.webp" srcset="assets/img/bough-360.webp 360w, assets/img/bough-720.webp 720w" sizes="(max-width: 767px) 170px, 330px" width="720" height="173" alt="" decoding="async"></span>
+      <span class="bough" style="--x:25%;--f:0.729;--r:0.4deg;--s:1.08;--fl:1;--d:-4.8s"><img src="assets/img/bough-720.webp" srcset="assets/img/bough-360.webp 360w, assets/img/bough-720.webp 720w" sizes="(max-width: 767px) 170px, 330px" width="720" height="173" alt="" decoding="async"></span>
+      <span class="bough" style="--x:36.5%;--f:0.921;--r:1.6deg;--s:1.02;--fl:-1;--d:-4.6s"><img src="assets/img/bough-720.webp" srcset="assets/img/bough-360.webp 360w, assets/img/bough-720.webp 720w" sizes="(max-width: 767px) 170px, 330px" width="720" height="173" alt="" decoding="async"></span>
+      <span class="bough" style="--x:48%;--f:0.998;--r:-2.0deg;--s:1.00;--fl:1;--d:-1.1s"><img src="assets/img/bough-720.webp" srcset="assets/img/bough-360.webp 360w, assets/img/bough-720.webp 720w" sizes="(max-width: 767px) 170px, 330px" width="720" height="173" alt="" decoding="async"></span>
+      <span class="bough" style="--x:59.5%;--f:0.961;--r:1.8deg;--s:0.91;--fl:-1;--d:-5.7s"><img src="assets/img/bough-720.webp" srcset="assets/img/bough-360.webp 360w, assets/img/bough-720.webp 720w" sizes="(max-width: 767px) 170px, 330px" width="720" height="173" alt="" decoding="async"></span>
+      <span class="bough" style="--x:71%;--f:0.809;--r:-4.0deg;--s:1.05;--fl:1;--d:-2.4s"><img src="assets/img/bough-720.webp" srcset="assets/img/bough-360.webp 360w, assets/img/bough-720.webp 720w" sizes="(max-width: 767px) 170px, 330px" width="720" height="173" alt="" decoding="async"></span>
+      <span class="bough" style="--x:82.5%;--f:0.542;--r:-2.8deg;--s:1.09;--fl:-1;--d:-0.1s"><img src="assets/img/bough-720.webp" srcset="assets/img/bough-360.webp 360w, assets/img/bough-720.webp 720w" sizes="(max-width: 767px) 170px, 330px" width="720" height="173" alt="" decoding="async"></span>
+      <span class="bough" style="--x:94%;--f:0.160;--r:-5.7deg;--s:1.10;--fl:1;--d:-3.6s"><img src="assets/img/bough-720.webp" srcset="assets/img/bough-360.webp 360w, assets/img/bough-720.webp 720w" sizes="(max-width: 767px) 170px, 330px" width="720" height="173" alt="" decoding="async"></span>
+      <span class="bough" style="--x:99%;--f:0.000;--r:-5.9deg;--s:1.12;--fl:-1;--d:-6.6s"><img src="assets/img/bough-720.webp" srcset="assets/img/bough-360.webp 360w, assets/img/bough-720.webp 720w" sizes="(max-width: 767px) 170px, 330px" width="720" height="173" alt="" decoding="async"></span>
+    </div>
+    <canvas class="portico__snow"></canvas>
   </div>
 
-
-    <div class="site-frame__bulbs" aria-hidden="true">
-    <span class="garland-bulb garland-bulb--pink" style="left:7.2%;--drop:1.15rem"><i></i></span>
-    <span class="garland-bulb garland-bulb--gold" style="left:15.5%;--drop:1.55rem"><i></i></span>
-    <span class="garland-bulb garland-bulb--rose" style="left:24.0%;--drop:1.3rem"><i></i></span>
-    <span class="garland-bulb garland-bulb--gold" style="left:32.8%;--drop:1.8rem"><i></i></span>
-    <span class="garland-bulb garland-bulb--pink" style="left:41.2%;--drop:1.25rem"><i></i></span>
-    <span class="garland-bulb garland-bulb--mint" style="left:50.0%;--drop:1.65rem"><i></i></span>
-    <span class="garland-bulb garland-bulb--gold" style="left:58.6%;--drop:1.4rem"><i></i></span>
-    <span class="garland-bulb garland-bulb--rose" style="left:67.2%;--drop:1.75rem"><i></i></span>
-    <span class="garland-bulb garland-bulb--pink" style="left:76.0%;--drop:1.2rem"><i></i></span>
-    <span class="garland-bulb garland-bulb--gold" style="left:84.8%;--drop:1.6rem"><i></i></span>
-    <span class="garland-bulb garland-bulb--pink" style="left:92.6%;--drop:1.35rem"><i></i></span>
-  </div>
-
-<header class="mast">
-    <a class="brand" href="#top">
-      <span class="snowmark" aria-hidden="true">
-        <svg class="snowmark__flakes" viewBox="0 0 32 32" focusable="false">
-          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <path stroke-width="1.35" d="M16 3.2 V28.8"/>
-            <path stroke-width="1.35" d="M3.2 16 H28.8"/>
-            <path stroke-width="1.25" d="M6.4 6.4 L25.6 25.6"/>
-            <path stroke-width="1.25" d="M25.6 6.4 L6.4 25.6"/>
-            <path stroke-width="1.15" d="M16 6.6 L18.3 8.8 L16 10.2 L13.7 8.8 Z"/>
-            <path stroke-width="1.15" d="M16 25.4 L18.3 23.2 L16 21.8 L13.7 23.2 Z"/>
-            <path stroke-width="1.15" d="M6.6 16 L8.8 13.7 L10.2 16 L8.8 18.3 Z"/>
-            <path stroke-width="1.15" d="M25.4 16 L23.2 13.7 L21.8 16 L23.2 18.3 Z"/>
-            <path stroke-width="1.05" d="M9.2 7.8 L11.1 9.1"/>
-            <path stroke-width="1.05" d="M22.8 7.8 L20.9 9.1"/>
-            <path stroke-width="1.05" d="M9.2 24.2 L11.1 22.9"/>
-            <path stroke-width="1.05" d="M22.8 24.2 L20.9 22.9"/>
-          </g>
-          <circle class="snowmark__heart" cx="16" cy="16" r="2.15" fill="currentColor" fill-opacity="0.35"/>
-        </svg>
-        <i class="snowmark__glint" style="left:22%;top:18%"></i>
-        <i class="snowmark__glint" style="left:70%;top:28%"></i>
-        <i class="snowmark__glint" style="left:48%;top:72%"></i>
-      </span>
-      <span class="brand__lockup">
-        <span class="brand__hoh cane-letter">HoH</span>
-        <span class="brand__agency">Agency</span>
-      </span>
-    </a>
-    <div class="mast__end">
+  <header class="mast">
+    <div class="mast__glass">
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Primary">
         <a href="#season">This Season</a>
@@ -111,82 +70,44 @@ document.documentElement.classList.add('has-js');
         <a href="#control">Her Control</a>
         <a class="nav__inquire" href="#inquire">Inquire</a>
       </nav>
-      <button class="fx-toggle" type="button" aria-pressed="true" aria-label="Turn graphics and animation off" title="Graphics on — click to pause">
-        <svg class="fx-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.5 V21.5"/>
-            <path d="M2.5 12 H21.5"/>
-            <path d="M5.4 5.4 L18.6 18.6"/>
-            <path d="M18.6 5.4 L5.4 18.6"/>
-            <path d="M12 5.2 L14.1 7.1 L12 8.4 L9.9 7.1 Z"/>
-            <path d="M12 18.8 L14.1 16.9 L12 15.6 L9.9 16.9 Z"/>
-            <path d="M5.2 12 L7.1 9.9 L8.4 12 L7.1 14.1 Z"/>
-            <path d="M18.8 12 L16.9 9.9 L15.6 12 L16.9 14.1 Z"/>
-          </g>
-        </svg>
-        <span class="fx-toggle__txt">FX</span>
-      </button>
+      <a class="brand" href="#top">
+        <span class="brand__flake"><svg class="snowflake" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1"><path d="M24 3v42M5.8 13.5l36.4 21M5.8 34.5l36.4-21"/><path d="M24 9l-3.2-3.2M24 9l3.2-3.2M24 39l-3.2 3.2M24 39l3.2 3.2"/><path d="M10.9 16.5l-4.4-1.2M10.9 16.5l-1.2 4.4M37.1 31.5l4.4 1.2M37.1 31.5l1.2-4.4"/><path d="M10.9 31.5l-1.2-4.4M10.9 31.5l-4.4 1.2M37.1 16.5l1.2 4.4M37.1 16.5l4.4-1.2"/><path d="M24 18.2l5 2.9v5.8l-5 2.9-5-2.9v-5.8z"/></g><circle cx="24" cy="24" r="1.4" fill="currentColor"/></svg></span>
+        <span class="brand__lockup">
+          <span class="brand__hoh">HoH</span>
+          <span class="brand__agency">Agency</span>
+        </span>
+      </a>
+      <div class="mast__end">
+        <a class="mast__cta" href="#inquire">Inquire</a>
+        <button class="fx-toggle" type="button" aria-pressed="true" aria-label="Turn graphics and animation off" title="Graphics on — click to pause">
+          <span class="fx-toggle__dot" aria-hidden="true"></span>
+          <span class="fx-toggle__txt">FX</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="content">
     <section class="hero" id="top" aria-label="Opening">
-      <div class="hero__vista" aria-hidden="true">
+      <canvas class="hero__sky" aria-hidden="true"></canvas>
+      <div class="hero__copy">
+        <p class="hero__season">Opening Up Mrs. Claus’s Workshop<br>Looking for <em>Elves</em></p>
+        <h1 class="wordmark">Her <em>Own</em> House</h1>
+        <p class="hero__kicker">Mrs. Claus’s Village at the North Pole</p>
+        <p class="lede">Those who join are paid for their work. Every path is aimed at real independence — a house in her name.</p>
+        <p class="hero__rule">Massive Christmas shoots are underway. We don’t normally accept applicants. This is a short, limited window.</p>
+        <p class="whisper">Be a HoH.</p>
+      </div>
+      <div class="hero__plate" aria-hidden="true">
         <picture>
-          <source type="image/webp"
-                  srcset="assets/img/village-800.webp 800w, assets/img/village-1280.webp 1280w"
-                  sizes="100vw">
-          <img src="assets/img/village-1280.jpg"
-               srcset="assets/img/village-800.jpg 800w, assets/img/village-1280.jpg 1280w"
-               sizes="100vw"
-               width="1280" height="720"
-               alt=""
-               fetchpriority="high"
-               decoding="async">
+          <source type="image/webp" media="(max-width: 699px)" srcset="assets/img/estate-m-540.webp 540w, assets/img/estate-m-720.webp 720w, assets/img/estate-m-864.webp 864w" sizes="100vw">
+          <source type="image/webp" srcset="assets/img/estate-800.webp 800w, assets/img/estate-1280.webp 1280w, assets/img/estate-1920.webp 1920w" sizes="100vw">
+          <img class="hero__img" src="assets/img/estate-1280.jpg" srcset="assets/img/estate-800.jpg 800w, assets/img/estate-1280.jpg 1280w, assets/img/estate-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
         </picture>
         <canvas class="hero__life" aria-hidden="true"></canvas>
-      </div>
-      <div class="hero__aurora" aria-hidden="true"></div>
-      <div class="hero__glow" aria-hidden="true"></div>
-      <canvas class="hero__fx" aria-hidden="true"></canvas>
-      <div class="hero__wash" aria-hidden="true"></div>
-      <div class="hero__stage">
-        <div class="hero__copy">
-          <p class="hero__season">Opening Up Mrs. Claus’s Workshop<br>Looking for <span class="cane-letter">Elves</span></p>
-          <p class="hero__kicker">Mrs. Claus’s Village at the North Pole</p>
-          <h1 class="wordmark">Her <em class="cane-letter">Own</em> House</h1>
-          <p class="lede">Those who join are paid for their work. Every path is aimed at real independence — a house in her name.</p>
-          <p class="hero__rule">Massive Christmas shoots are underway. We don’t normally accept applicants. This is a short, limited window.</p>
-          <p class="whisper">Be a HoH.</p>
-          <a class="hero__cue" href="#motif">
-            <span class="hero__cue-line" aria-hidden="true"></span>
-            Enter
-          </a>
-        </div>
+        <a class="hero__cue" href="#motif"><span class="hero__cue-line" aria-hidden="true"></span>Enter</a>
       </div>
     </section>
-
-    <div class="swag swag--a" aria-hidden="true">
-      <div class="swag__inner">
-        <img src="assets/img/garland-swag.webp" width="1246" height="288" alt="" decoding="async">
-        <span class="swag__lights">
-          <i style="left:17.3%;top:26.3%"></i>
-          <i style="left:28.2%;top:27.1%"></i>
-          <i style="left:36.3%;top:28.2%"></i>
-          <i style="left:48.3%;top:27.1%"></i>
-          <i style="left:64.2%;top:28.0%"></i>
-          <i style="left:75.1%;top:29.5%"></i>
-          <i style="left:78.6%;top:34.7%"></i>
-          <i style="left:88.0%;top:39.2%"></i>
-          <i style="left:9.4%;top:67.4%"></i>
-          <i style="left:29.8%;top:70.6%"></i>
-          <i style="left:52.3%;top:67.1%"></i>
-          <i style="left:61.9%;top:63.0%"></i>
-          <i style="left:74.9%;top:68.7%"></i>
-          <i style="left:87.6%;top:62.6%"></i>
-        </span>
-      </div>
-    </div>
 
     <section class="motif" id="motif" aria-label="Signature editorial">
       <div class="motif__art">
@@ -199,7 +120,7 @@ document.documentElement.classList.add('has-js');
                sizes="(min-width: 900px) 50vw, 100vw"
                width="1280" height="720"
                alt="A bubble-gum pink Christmas bedroom: tufted blush bed, a flocked pink tree with red satin bows, a lush green pine wreath with a red ribbon, and a window garland of pine and neatly spaced red holly berries, with snow falling outside."
-               loading="eager" decoding="async">
+               loading="lazy" decoding="async">
         </picture>
       </div>
       <div class="motif__copy">
@@ -370,27 +291,7 @@ document.documentElement.classList.add('has-js');
       </div>
     </section>
 
-    <div class="swag swag--b" aria-hidden="true">
-      <div class="swag__inner">
-        <img src="assets/img/garland-swag.webp" width="1246" height="288" alt="" decoding="async" loading="lazy">
-        <span class="swag__lights">
-          <i style="left:17.3%;top:26.3%"></i>
-          <i style="left:28.2%;top:27.1%"></i>
-          <i style="left:36.3%;top:28.2%"></i>
-          <i style="left:48.3%;top:27.1%"></i>
-          <i style="left:64.2%;top:28.0%"></i>
-          <i style="left:75.1%;top:29.5%"></i>
-          <i style="left:78.6%;top:34.7%"></i>
-          <i style="left:88.0%;top:39.2%"></i>
-          <i style="left:9.4%;top:67.4%"></i>
-          <i style="left:29.8%;top:70.6%"></i>
-          <i style="left:52.3%;top:67.1%"></i>
-          <i style="left:61.9%;top:63.0%"></i>
-          <i style="left:74.9%;top:68.7%"></i>
-          <i style="left:87.6%;top:62.6%"></i>
-        </span>
-      </div>
-    </div>
+    <div class="ornament" aria-hidden="true"><span></span><svg class="snowflake" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1"><path d="M24 3v42M5.8 13.5l36.4 21M5.8 34.5l36.4-21"/><path d="M24 9l-3.2-3.2M24 9l3.2-3.2M24 39l-3.2 3.2M24 39l3.2 3.2"/><path d="M10.9 16.5l-4.4-1.2M10.9 16.5l-1.2 4.4M37.1 31.5l4.4 1.2M37.1 31.5l1.2-4.4"/><path d="M10.9 31.5l-1.2-4.4M10.9 31.5l-4.4 1.2M37.1 16.5l1.2 4.4M37.1 16.5l4.4-1.2"/><path d="M24 18.2l5 2.9v5.8l-5 2.9-5-2.9v-5.8z"/></g><circle cx="24" cy="24" r="1.4" fill="currentColor"/></svg><span></span></div>
 
     <section class="journey" id="paths" aria-label="The independence pipeline">
       <article class="step">
@@ -450,7 +351,7 @@ document.documentElement.classList.add('has-js');
                  srcset="assets/img/village-house-800.jpg 800w, assets/img/village-house-1280.jpg 1280w"
                  sizes="(min-width: 900px) 50vw, 100vw"
                  width="1280" height="720"
-                 alt="A unique glowing bubble-gum pink private cottage in Mrs. Claus’s Village at the North Pole, fairy lights and pine garland on a snowy roof, a slender red-and-white candy-cane lamp post with a wreath, a carved wooden sign, moonlight on an icy ocean, a distant pink castle, a full moon and the Milky Way."
+                 alt="A blush-pink alpine chalet in Mrs. Claus’s Village at blue-hour twilight — warm amber windows, a snow-laden roof, a slim red-and-cream lantern post on the snowy path, and the distant pink château across the misty lake beneath a faint aurora."
                  loading="lazy" decoding="async">
           </picture>
         </div>
@@ -484,7 +385,7 @@ document.documentElement.classList.add('has-js');
                srcset="assets/img/pole-close-540.jpg 540w, assets/img/pole-close-864.jpg 864w"
                sizes="(min-width: 900px) 42vw, 100vw"
                width="864" height="1152"
-               alt="Close photograph of a glossy classic red-and-white candy-cane North Pole post, a lush green pine wreath, a red satin bow, neatly clustered red holly berries, fairy lights and falling snow."
+               alt="Close detail at twilight of a carved marble Corinthian capital atop a twisted crimson-and-cream candy-cane column, wrapped in dark green pine garland with tiny warm lights, frosted berries and a burgundy velvet ribbon, snow resting on the stone."
                loading="lazy" decoding="async">
         </picture>
       </div>
@@ -549,27 +450,7 @@ document.documentElement.classList.add('has-js');
       </div>
     </section>
 
-    <div class="swag swag--c" aria-hidden="true">
-      <div class="swag__inner">
-        <img src="assets/img/garland-swag.webp" width="1246" height="288" alt="" decoding="async" loading="lazy">
-        <span class="swag__lights">
-          <i style="left:17.3%;top:26.3%"></i>
-          <i style="left:28.2%;top:27.1%"></i>
-          <i style="left:36.3%;top:28.2%"></i>
-          <i style="left:48.3%;top:27.1%"></i>
-          <i style="left:64.2%;top:28.0%"></i>
-          <i style="left:75.1%;top:29.5%"></i>
-          <i style="left:78.6%;top:34.7%"></i>
-          <i style="left:88.0%;top:39.2%"></i>
-          <i style="left:9.4%;top:67.4%"></i>
-          <i style="left:29.8%;top:70.6%"></i>
-          <i style="left:52.3%;top:67.1%"></i>
-          <i style="left:61.9%;top:63.0%"></i>
-          <i style="left:74.9%;top:68.7%"></i>
-          <i style="left:87.6%;top:62.6%"></i>
-        </span>
-      </div>
-    </div>
+    <div class="ornament" aria-hidden="true"><span></span><svg class="snowflake" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1"><path d="M24 3v42M5.8 13.5l36.4 21M5.8 34.5l36.4-21"/><path d="M24 9l-3.2-3.2M24 9l3.2-3.2M24 39l-3.2 3.2M24 39l3.2 3.2"/><path d="M10.9 16.5l-4.4-1.2M10.9 16.5l-1.2 4.4M37.1 31.5l4.4 1.2M37.1 31.5l1.2-4.4"/><path d="M10.9 31.5l-1.2-4.4M10.9 31.5l-4.4 1.2M37.1 16.5l1.2 4.4M37.1 16.5l4.4-1.2"/><path d="M24 18.2l5 2.9v5.8l-5 2.9-5-2.9v-5.8z"/></g><circle cx="24" cy="24" r="1.4" fill="currentColor"/></svg><span></span></div>
 
     <section class="section inquire" id="inquire">
       <div class="inquire__grid">
@@ -728,27 +609,7 @@ document.documentElement.classList.add('has-js');
     </section>
   </main>
 
-    <div class="swag swag--d" aria-hidden="true">
-      <div class="swag__inner">
-        <img src="assets/img/garland-swag.webp" width="1246" height="288" alt="" decoding="async" loading="lazy">
-        <span class="swag__lights">
-          <i style="left:17.3%;top:26.3%"></i>
-          <i style="left:28.2%;top:27.1%"></i>
-          <i style="left:36.3%;top:28.2%"></i>
-          <i style="left:48.3%;top:27.1%"></i>
-          <i style="left:64.2%;top:28.0%"></i>
-          <i style="left:75.1%;top:29.5%"></i>
-          <i style="left:78.6%;top:34.7%"></i>
-          <i style="left:88.0%;top:39.2%"></i>
-          <i style="left:9.4%;top:67.4%"></i>
-          <i style="left:29.8%;top:70.6%"></i>
-          <i style="left:52.3%;top:67.1%"></i>
-          <i style="left:61.9%;top:63.0%"></i>
-          <i style="left:74.9%;top:68.7%"></i>
-          <i style="left:87.6%;top:62.6%"></i>
-        </span>
-      </div>
-    </div>
+    <div class="ornament" aria-hidden="true"><span></span><svg class="snowflake" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.1"><path d="M24 3v42M5.8 13.5l36.4 21M5.8 34.5l36.4-21"/><path d="M24 9l-3.2-3.2M24 9l3.2-3.2M24 39l-3.2 3.2M24 39l3.2 3.2"/><path d="M10.9 16.5l-4.4-1.2M10.9 16.5l-1.2 4.4M37.1 31.5l4.4 1.2M37.1 31.5l1.2-4.4"/><path d="M10.9 31.5l-1.2-4.4M10.9 31.5l-4.4 1.2M37.1 16.5l1.2 4.4M37.1 16.5l4.4-1.2"/><path d="M24 18.2l5 2.9v5.8l-5 2.9-5-2.9v-5.8z"/></g><circle cx="24" cy="24" r="1.4" fill="currentColor"/></svg><span></span></div>
 
   <footer class="colophon">
     <p><strong>HerOwnHouse</strong> is built for women creators, 18 or older only. Age and identity are confirmed before any agreement is offered. This page is unlisted, and is not submitted to search engines.</p>
