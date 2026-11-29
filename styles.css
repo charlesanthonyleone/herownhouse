@@ -1043,3 +1043,30 @@ html.fx-off .trip--b::before,html.fx-off .shadow__art::after{animation:none!impo
 }
 .privacy>.deco::before,.standards>.deco::before{right:var(--e);left:auto;top:0;width:150px;height:min(250px,60%);background-image:url(assets/deco/bauble-gold.svg),url(assets/deco/bauble-pink.svg),url(assets/deco/bauble-gold.svg);background-size:40px 200px,44px 140px,34px 110px;background-position:right 0 top 0,right 52px top 0,right 104px top 0;transform:none;transform-origin:50% 0}
 html.fx-on .ch.is-live:is(.privacy,.standards)>.deco::before{animation:swing 6s ease-in-out infinite}
+
+/* ───────── r16 · edge art gets its own bands (never touches type) ───────── */
+main>section.ch{--pt-art:200px;--pb-art:220px;--pb-snow:310px}
+@media (max-width:899px){main>section.ch{--pt-art:150px;--pb-art:170px;--pb-snow:230px}}
+@media (max-width:599px){main>section.ch{--pt-art:124px;--pb-art:124px;--pb-snow:165px}}
+/* top-right art: baubles, holly, canes */
+main>section.ch:is(.window,.season,.educate,.journey,.inquire,.sb-arc,.privacy,.standards,.travel,.sb-bees,.control){padding-top:max(clamp(96px,11vw,176px),var(--pt-art))}
+.ch:is(.window,.season,.educate,.journey,.inquire,.sb-arc,.privacy,.standards)>.deco::before{left:auto;right:var(--e);top:0;width:140px;height:150px;transform:none;transform-origin:100% 0;background-position:right 0 top 0,right 50px top 0,right 98px top 0}
+.ch:is(.window,.season,.educate,.journey,.inquire,.sb-arc)>.deco::before{background-image:url(assets/deco/bauble-pink.svg),url(assets/deco/bauble-gold.svg),url(assets/deco/bauble-pink.svg);background-size:40px 120px,38px 150px,32px 96px}
+.ch:is(.privacy,.standards)>.deco::before{background-size:38px 150px,42px 116px,32px 92px}
+.ch:is(.travel,.sb-bees)>.deco::before{left:auto;right:var(--e);top:8px;width:170px;height:120px;transform:scaleX(-1);transform-origin:100% 0}
+.control>.deco::after{top:0;transform:scaleX(-1);transform-origin:100% 0}
+/* bottom art: gifts, canes, holly, snowman */
+main>section.ch:is(.shadow,.sb-zero,.journey,.sb-palace,.educate,.reserve,.tracks,.sb-bees,.privacy,.standards,.travel){padding-bottom:max(clamp(84px,10vw,160px),var(--pb-art))}
+main>section.ch:is(.goal,.pride,.sb-cta){padding-bottom:max(clamp(84px,10vw,160px),var(--pb-snow))}
+.ch:is(.shadow,.sb-zero,.journey,.sb-palace)>.deco::after,.ch:is(.goal,.educate,.pride,.sb-cta,.sb-bees)>.deco:is(.x,.y),.goal>.deco::before,.educate>.deco::after,.pride>.deco::before,.sb-cta>.deco::before,.sb-bees>.deco::after{transform-origin:0 100%}
+.ch:is(.goal,.pride,.sb-cta)>.deco::after,.reserve>.deco::after,.tracks>.deco::after{transform-origin:100% 100%}
+.ch:is(.privacy,.standards,.travel)>.deco::after{transform:rotate(180deg);transform-origin:50% 50%}
+@media (max-width:899px){.ch>.deco::before,.ch>.deco::after{scale:.66}}
+@media (max-width:599px){.ch>.deco::before,.ch>.deco::after{scale:.5}}
+@media (max-width:420px){
+  main>section.ch:is(.window,.season,.educate,.journey,.inquire,.sb-arc,.privacy,.standards,.travel,.sb-bees,.control){padding-top:156px}
+  .ch:is(.window,.season,.educate,.journey,.inquire,.sb-arc,.privacy,.standards,.travel,.sb-bees,.control)>.folio{top:110px}
+  .ch:is(.window,.season,.educate,.journey,.inquire,.sb-arc,.privacy,.standards,.travel,.sb-bees)>.deco::before,.control>.deco::after{scale:.42}
+}
+@media (max-width:599px){main>section.ch.sb-zero{padding-bottom:160px}}
+@media (min-width:421px){main>section.ch.inquire{padding-top:calc(max(clamp(96px,11vw,176px),var(--pt-art)) + 56px)}}
