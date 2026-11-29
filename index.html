@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>HerOwnHouse — Opening Up Mrs. Claus’s Workshop, looking for Elves</title>
+  <meta name="description" content="HerOwnHouse is an adult creator incubator in Mrs. Claus’s Village at the North Pole. Massive Christmas shoots are underway. Built to help you earn privately — from the Naughty List to the Nice List — aimed at independence within a year, with objective milestones defined in writing. No earnings or timeline are guaranteed.">
+  <meta name="theme-color" content="#ff7eb3">
+  <meta property="og:title" content="HerOwnHouse">
+  <meta property="og:description" content="Massive Christmas shoots, now. Built to help you earn privately. From the Naughty List to the Nice List — aimed at independence within a year. No earnings or timeline are guaranteed.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/village-1280.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch.png">
+  <link rel="preload" href="assets/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-500i.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/village-800.webp" type="image/webp" media="(max-width: 800px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/village-1280.webp" type="image/webp" media="(min-width: 801px)" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<script>
+document.documentElement.classList.add('has-js');
+(function () {
+  try {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var saved = null;
+    try { saved = localStorage.getItem('hoh-fx'); } catch (e1) {}
+    var on = saved === 'on' ? true : saved === 'off' ? false : !reduce;
+    document.documentElement.classList.toggle('fx-off', !on);
+    document.documentElement.classList.toggle('fx-on', on);
+  } catch (e) {}
+})();
+</script>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <div class="site-frame" id="site-frame" aria-hidden="true">
+      <div class="site-frame__rail site-frame__rail--top">
+        <div class="site-frame__tiles"></div>
+      </div>
+      <div class="site-frame__rail site-frame__rail--right">
+        <div class="site-frame__rot">
+        <div class="site-frame__tiles"></div>
+        </div>
+      </div>
+      <div class="site-frame__rail site-frame__rail--bottom">
+        <div class="site-frame__tiles"></div>
+      </div>
+      <div class="site-frame__rail site-frame__rail--left">
+        <div class="site-frame__rot">
+        <div class="site-frame__tiles"></div>
+        </div>
+      </div>
+      <img class="site-frame__corner site-frame__corner--tl" src="assets/img/pine-garland-corner.webp" width="700" height="604" alt="" decoding="async">
+      <img class="site-frame__corner site-frame__corner--tr" src="assets/img/pine-garland-corner.webp" width="700" height="604" alt="" decoding="async">
+      <img class="site-frame__corner site-frame__corner--bl" src="assets/img/pine-garland-corner.webp" width="700" height="604" alt="" decoding="async">
+      <img class="site-frame__corner site-frame__corner--br" src="assets/img/pine-garland-corner.webp" width="700" height="604" alt="" decoding="async">
+    <canvas class="site-frame__fx" aria-hidden="true"></canvas>
+  </div>
+
+
+  <header class="mast">
+    <a class="brand" href="#top">
+      <svg class="keymark" viewBox="0 0 32 40" aria-hidden="true" focusable="false">
+        <path class="keymark__bow" d="M9.4 6.1 C5.2 3.2 2.1 6.8 5.6 9.3 C7.4 10.7 11.2 10.2 13.4 8.3 C11.4 7.7 10.3 7.1 9.4 6.1Z"/>
+        <path class="keymark__bow" d="M22.6 6.1 C26.8 3.2 29.9 6.8 26.4 9.3 C24.6 10.7 20.8 10.2 18.6 8.3 C20.6 7.7 21.7 7.1 22.6 6.1Z"/>
+        <ellipse class="keymark__bow" cx="16" cy="8.15" rx="2.15" ry="1.65"/>
+        <path class="keymark__bow" d="M14.3 9.1 L11 14.3 L15.3 10.8Z"/>
+        <path class="keymark__bow" d="M17.7 9.1 L21 14.3 L16.7 10.8Z"/>
+        <path class="keymark__heart" fill-rule="evenodd" d="M16 22.2 C16 22.2 7.1 15.8 7.1 11.7 C7.1 9.4 9 8.1 11.3 8.1 C13.1 8.1 14.6 9.1 16 10.9 C17.4 9.1 18.9 8.1 20.7 8.1 C23 8.1 24.9 9.4 24.9 11.7 C24.9 15.8 16 22.2 16 22.2Z M16 12.7 A1.2 1.2 0 1 0 16.01 12.7Z M15.25 13.5 L16 17.1 L16.75 13.5Z"/>
+        <path class="keymark__draw" d="M16 21.4 V35.2"/>
+        <path class="keymark__draw" d="M16 25.2 H21.3 V26.7 H16"/>
+        <path class="keymark__draw" d="M16 28.3 H20.2 V29.8 H16"/>
+        <path class="keymark__draw" d="M16 31.4 H18.8 V32.9 H16"/>
+      </svg>
+      <span class="brand__name">HerOwnHouse</span>
+    </a>
+    <div class="mast__end">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="#season">This Season</a>
+        <a href="#paths">The Pipeline</a>
+        <a href="#control">Her Control</a>
+        <a class="nav__inquire" href="#inquire">Inquire</a>
+      </nav>
+      <button class="fx-toggle" type="button" aria-pressed="true" aria-label="Turn graphics and animation off" title="Graphics on — click to pause">
+        <svg class="fx-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5 V21.5"/>
+            <path d="M2.5 12 H21.5"/>
+            <path d="M5.4 5.4 L18.6 18.6"/>
+            <path d="M18.6 5.4 L5.4 18.6"/>
+            <path d="M12 5.2 L14.1 7.1 L12 8.4 L9.9 7.1 Z"/>
+            <path d="M12 18.8 L14.1 16.9 L12 15.6 L9.9 16.9 Z"/>
+            <path d="M5.2 12 L7.1 9.9 L8.4 12 L7.1 14.1 Z"/>
+            <path d="M18.8 12 L16.9 9.9 L15.6 12 L16.9 14.1 Z"/>
+          </g>
+        </svg>
+        <span class="fx-toggle__txt">FX</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top" aria-label="Opening">
+      <div class="hero__vista" aria-hidden="true">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/img/village-800.webp 800w, assets/img/village-1280.webp 1280w"
+                  sizes="100vw">
+          <img src="assets/img/village-1280.jpg"
+               srcset="assets/img/village-800.jpg 800w, assets/img/village-1280.jpg 1280w"
+               sizes="100vw"
+               width="1280" height="720"
+               alt=""
+               fetchpriority="high"
+               decoding="async">
+        </picture>
+      </div>
+      <div class="hero__aurora" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <canvas class="hero__fx" aria-hidden="true"></canvas>
+      <div class="hero__wash" aria-hidden="true"></div>
+      <div class="hero__stage">
+        <div class="hero__copy">
+          <p class="hero__season">Opening Up Mrs. Claus’s Workshop<br>Looking for Elves</p>
+          <p class="hero__kicker">Mrs. Claus’s Village at the North Pole</p>
+          <h1 class="wordmark">Her <em>Own</em> House</h1>
+          <p class="lede">Those who join are paid for their work. Every path is aimed at real independence — a house in her name.</p>
+          <p class="hero__rule">Massive Christmas shoots are underway. We don’t normally accept applicants. This is a short, limited window.</p>
+          <p class="whisper">Be a HoH.</p>
+          <a class="hero__cue" href="#motif">
+            <span class="hero__cue-line" aria-hidden="true"></span>
+            Enter
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="swag swag--a" aria-hidden="true">
+      <div class="swag__inner">
+        <img src="assets/img/garland-swag.webp" width="1246" height="288" alt="" decoding="async">
+        <span class="swag__lights">
+          <i style="left:17.3%;top:26.3%"></i>
+          <i style="left:28.2%;top:27.1%"></i>
+          <i style="left:36.3%;top:28.2%"></i>
+          <i style="left:48.3%;top:27.1%"></i>
+          <i style="left:64.2%;top:28.0%"></i>
+          <i style="left:75.1%;top:29.5%"></i>
+          <i style="left:78.6%;top:34.7%"></i>
+          <i style="left:88.0%;top:39.2%"></i>
+          <i style="left:9.4%;top:67.4%"></i>
+          <i style="left:29.8%;top:70.6%"></i>
+          <i style="left:52.3%;top:67.1%"></i>
+          <i style="left:61.9%;top:63.0%"></i>
+          <i style="left:74.9%;top:68.7%"></i>
+          <i style="left:87.6%;top:62.6%"></i>
+        </span>
+      </div>
+    </div>
+
+    <section class="motif" id="motif" aria-label="Signature editorial">
+      <div class="motif__art">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/img/bedroom-800.webp 800w, assets/img/bedroom-1280.webp 1280w"
+                  sizes="(min-width: 900px) 50vw, 100vw">
+          <img src="assets/img/bedroom-1280.jpg"
+               srcset="assets/img/bedroom-800.jpg 800w, assets/img/bedroom-1280.jpg 1280w"
+               sizes="(min-width: 900px) 50vw, 100vw"
+               width="1280" height="720"
+               alt="A bubble-gum pink Christmas bedroom: tufted blush bed, a flocked pink tree with red satin bows, a lush green pine wreath with a red ribbon, and a window garland of pine and neatly spaced red holly berries, with snow falling outside."
+               loading="eager" decoding="async">
+        </picture>
+      </div>
+      <div class="motif__copy">
+        <p class="kicker reveal">An adult creator incubator</p>
+        <h2 class="headline reveal">From the Naughty List to the Nice List.</h2>
+        <p class="prose reveal">HerOwnHouse hires talent, expands it, and builds a real pipeline for growth and sustainability. We take women on the naughty list and walk with them onto the nice list — using adult content as a tool for healing, positivity, self-love, and exploration, while demanding respect from the men who watch and partake.</p>
+        <p class="prose reveal">The house is strictly invite-only. We don’t normally accept applicants. For a short window we are opening the doors: Mrs. Claus’s Workshop is looking for Elves. Those who are invited in are paid for the work they choose to do, and every path is built toward a house of her own.</p>
+        <p class="prose reveal">The house is high-fashion and adult, and it stays tasteful: she honors her body, she sets the rules, and she keeps the keys.</p>
+        <p class="step__note reveal">A season, not a change in the rule. An invite code still walks you past the queue — and is reviewed by the team on intake.</p>
+      </div>
+    </section>
+
+
+    <section class="shadow" id="shadow" aria-label="Shadow work and transmutation">
+      <div class="shadow__letter reveal">
+        <p class="kicker">The heart of the house</p>
+        <p class="shadow__hook">Want to feel good about what you do? Want to help change the industry? Want to respect your soul and spirit while still displaying the art of your body and what it can do?</p>
+        <h2 class="headline">What the world looks down on can still lead somewhere good.</h2>
+        <p class="prose">We mean that modestly. The work is adult. The way through it is self-respect, and humility — taking something society treats as negative, and proving, quietly, that it can lead somewhere deeply positive.</p>
+        <p class="prose">That is the genuine shadow work we care about: stopping the habit of hiding from our shadows, and transmuting desire into creativity, self-love, financial freedom, and a positive mark on the world. Adult work until business work, if she chooses.</p>
+        <p class="prose">This house is built for women who genuinely enjoy being exhibitionists and voyeurs — who, deep down, crave and desire doing this work — and want a respectful, self-loving outlet to do it on their own terms.</p>
+        <p class="shadow__pull">We never put money ahead of her dignity.</p>
+        <p class="prose">She should never do anything that makes her feel dirty. Money, when it comes, is only the byproduct of fulfilling others' desires — and of teaching them that desire is not shameful, so long as they respect her, and see her as a human being.</p>
+        <p class="prose">We work in the same wider field as sex-positive, ethical adult platforms — spaces like Bellesa, and the ethical indie work associated with voices like Erika Lust — without any formal partnership with them. We are also honest that we still cater to bolder, darker, or so-called “depraved” tastes. The difference is this: we pair creators who genuinely want to explore specific kinks or dynamics with the audience looking for them, under clear, creator-set boundaries, and with our guidance holding that line.</p>
+      </div>
+    </section>
+
+    <section class="goal" id="goal" aria-label="The ultimate goal">
+      <div class="goal__weather" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <figure class="goal__quote reveal">
+        <blockquote>A house in her name.</blockquote>
+      </figure>
+      <div class="goal__copy reveal delay-1">
+        <p class="kicker">The ultimate goal</p>
+        <h2 class="headline">Independence, with a house at the end of it.</h2>
+        <p class="prose">HerOwnHouse is built for women creators, so a woman can earn, and keep, a life that belongs to her. We work with verified women, eighteen or older, through an independent creator partnership governed by a written agreement — paid for their work, with editorial direction, a careful launch, and real protection — and every path is pointed at the same horizon: a house of her own.</p>
+        <p class="prose">We are honest about what we are: 99% an adult content agency. The aim is 100% her independence. The work is meant to make real money, and that money is meant to fuel her dreams — a house in her name, a brand of her own, or a business she launches once she blossoms, including modern tools and vibecoding startups. We give her the resources to graduate into whatever she wants to build next. We do not guarantee earnings, and we do not guarantee graduation; the milestones are objective, and they are defined in the written agreement.</p>
+      </div>
+    </section>
+
+    <section class="educate" id="educate" aria-label="Education, a founding pillar">
+      <div class="educate__letter reveal">
+        <p class="kicker">A founding pillar</p>
+        <h2 class="headline">Education, and business, are how we show we mean it.</h2>
+        <p class="educate__mission">Adult industry is how we fund — traveling and gaming is how we enjoy — and education and business is how we truly show we mean our goal.</p>
+        <p class="prose">Joining HerOwnHouse means committing to eventually pursuing an education, at her own pace, starting from any level she is at. That may be a high school diploma, a GED or equivalent, self-paced college courses — a path we keep because some women function better outside rigid speed or authority constraints — or a full traditional degree, for deep learning.</p>
+        <p class="prose">Her money stays hers. We do not buy package deals and tell her she must partake or walk away. We help her navigate student loans, or paying tuition outright through her work. Once she can afford her own business and school costs, she may run that chapter on the 20 / 80, or have us help coordinate everything — including real, serious tutoring during her classes, paid transparently out of her own funds. She will be meticulously reminded to watch every dollar, and to actually use the resources. She chooses.</p>
+        <p class="prose">Education + a pet come with moving in. Getting a receptive pet — a cat, a dog, or a lizard — is required upon entering Step 2, even before a car. Pets teach management and responsibility. Animals follow hierarchies; she learns to stand, lovingly and responsibly, at the top of hers. This is a character filter: we are looking for genuine animal lovers. We are here to serve good women, not enable all women.</p>
+        <p class="prose">Everything — the pet, the car, the field of study — is ultimately her choice and discretion, picked together with the lead agent, with real research behind it: the breed, the vehicle, the course of study. Everyone in a house trains her own pet.</p>
+        <p class="prose">Staying in the agency depends on our ability to coach her. Unique ambitions are welcomed when a real mind is behind them. If an artistically gifted creator wants to tackle advanced data science, we bring in the tutors and back her. We only step back if someone insists on wasting resources on something empty, or on spending four years on a degree she does not actually care about, just to check a box.</p>
+        <p class="prose">There is no rush on day one. Comfort comes first. We do expect meaningful movement within roughly the first five years — sooner is better. The goal is not only making money. It is transmuting and creating polyglots: women who build a strong living while mastering other fields at the same time, toward their real dreams. No earnings or timeline are guaranteed.</p>
+        <p class="prose">It comes with time — genuine, patient coaching into success, growing together as a whole unit and a lasting network.</p>
+        <p class="educate__close">Ignorance is a choice. Growth is a choice. Choose.</p>
+      </div>
+    </section>
+
+    <section class="season" id="season" aria-label="Christmas shoots and packages">
+      <div class="season__intro reveal">
+        <p class="kicker">This season</p>
+        <h2 class="headline">Massive Christmas shoots, right now.</h2>
+        <p class="prose">During this limited opening of Mrs. Claus’s Workshop, we are running massive Christmas shoots. We offer shooting, counseling for how to shoot privately and safely, and advertising — and a Christmas package of Feet, Hands &amp; Hair. Sets are arranged in vetted private residences with written commercial-filming permission, including rotating beaches, mountain trips, ski resorts, and eligible international destinations where that is lawful, subject to passport, visa, and local compliance.</p>
+      </div>
+
+      <figure class="season__vista reveal">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/img/sandals-window-800.webp 800w, assets/img/sandals-window-1280.webp 1280w"
+                  sizes="100vw">
+          <img src="assets/img/sandals-window-1280.jpg"
+               srcset="assets/img/sandals-window-800.jpg 800w, assets/img/sandals-window-1280.jpg 1280w"
+               sizes="100vw"
+               width="1280" height="720"
+               alt="From the window of the set: an adult woman’s white-pedicured toes in pale pink fluffy sandals with slim gold toe rings, a cream chaise, blush roses, and snow falling beyond a warm window."
+               loading="lazy" decoding="async">
+        </picture>
+        <figcaption>From the window of the set — Feet, Hands &amp; Hair, this Christmas.</figcaption>
+      </figure>
+
+      <div class="season__feature">
+        <figure class="season__still reveal">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/img/sandals-close-540.webp 540w, assets/img/sandals-close-864.webp 864w"
+                    sizes="(min-width: 900px) 42vw, 100vw">
+            <img src="assets/img/sandals-close-864.jpg"
+                 srcset="assets/img/sandals-close-540.jpg 540w, assets/img/sandals-close-864.jpg 864w"
+                 sizes="(min-width: 900px) 42vw, 100vw"
+                 width="864" height="1152"
+                 alt="Editorial still: an adult woman’s white-pedicured toes in pale pink fluffy sandals, a slim gold ring on a toe, on blush velvet — the Feet, Hands &amp; Hair Christmas package."
+                 loading="lazy" decoding="async">
+          </picture>
+          <figcaption>The Christmas package — Feet, Hands &amp; Hair, on her terms.</figcaption>
+        </figure>
+        <div class="season__package reveal delay-1">
+          <p class="roman">The Christmas package</p>
+          <h3 class="headline">Feet, Hands &amp; Hair</h3>
+          <p class="prose">A Christmas package offered now — styled and shot with care, and only on her terms. White-pedicured toes, hands, and hair, photographed as she wants them seen.</p>
+        </div>
+      </div>
+      <ol class="offer">
+        <li class="reveal">
+          <h3>Shooting</h3>
+          <p>We shoot the work. Massive Christmas sets are open during this window, with the same respect for her boundaries as every other day of the year.</p>
+        </li>
+        <li class="reveal delay-1">
+          <h3>Private-Shoot&nbsp;Counseling</h3>
+          <p>We teach her how to shoot privately and safely — so she can work well, and stay in control, even when she is the one holding the camera.</p>
+        </li>
+        <li class="reveal">
+          <h3>Advertising</h3>
+          <p>Advertising is coordinated around her preferences, step by step: clearweb promo that can go up and come down, fast flash posts in high-traffic spaces, or, for creators living in the House, discreet off-clearweb work. Always on her terms, and designed to build a curated paying audience.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="privacy" id="privacy" aria-label="Why sign with HerOwnHouse">
+      <figure class="privacy__still reveal">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/img/still-life-540.webp 540w, assets/img/still-life-864.webp 864w"
+                  sizes="(min-width: 900px) 34vw, 100vw">
+          <img src="assets/img/still-life-864.jpg"
+               srcset="assets/img/still-life-540.jpg 540w, assets/img/still-life-864.jpg 864w"
+               sizes="(min-width: 900px) 34vw, 100vw"
+               width="864" height="1152"
+               alt="A candlelit still-life: a wax-sealed letter, a brass house key, a coupe of amber wine, and burgundy velvet on dark wood."
+               loading="lazy" decoding="async">
+        </picture>
+        <figcaption>The work that can disappear.</figcaption>
+      </figure>
+      <div class="privacy__copy reveal delay-1">
+        <p class="kicker">Why sign</p>
+        <h2 class="headline">From a first start, or a full rebrand — expansion, with integrity.</h2>
+        <p class="privacy__pull">Whether she chooses privacy or visibility, the work is designed so her audience and income can grow on her terms.</p>
+        <p class="prose">The reason to sign with HerOwnHouse is this: we are built to help you earn privately, or more openly, as she chooses. We offer everything from a first start to a complete rebrand. We can build a brand-new identity — fresh handles, a clean slate, and Leave Clean sweeps on old content where possible, using commercially reasonable efforts. No service can guarantee permanent removal from every third-party site. Or we can take an audience she already has and bring them with her on a brand-new journey. The aim is expansion and integrity. We do not guarantee earnings; growth is the goal, and it is always on her terms.</p>
+        <p class="prose">Clearweb promotion can be posted to high-traffic spaces and taken down afterward, in the ordinary promo-and-remove cycle, or posted as super-fast flash drops in those same high-traffic areas. Discreet, off-clearweb advertising is also offered, specifically for creators living in the House.</p>
+        <p class="prose">All of it is coordinated step by step, around her preferences, and it can change as she does: from word-of-mouth at clubs, to collaborating only with other women on private channels, to those flash high-traffic drops. It is always tailored to her comfort. If what she wants is massive, mainstream adult-industry fame, we will still honestly suggest other agencies for that.</p>
+      </div>
+    </section>
+
+
+    <section class="travel" id="travel" aria-label="Trips, living life, and rotating residences">
+      <div class="travel__intro reveal">
+        <p class="kicker">Trips, and a life in motion</p>
+        <h2 class="headline">New scenes. A life in the world, not one address.</h2>
+        <p class="prose">The house is a rotating life in vetted private residences with written commercial-filming permission — beaches, mountain trips, ski resorts, and eligible international destinations where that is lawful, subject to passport, visa, and local compliance. New rooms, new light, the world as a set and as a life. The point is to keep creating, and to keep living: unlocking creativity and consciousness by actually experiencing the world. We host shared private worlds and communities for the women to play together and build a lasting network — including upcoming dedicated spaces: a WoW Forever guild just for the women, and a Minecraft world just for the women. All multi-streaming on Twitch, Kick, or YouTube, and all House gaming, are strictly 18+ mature-audience streams only.</p>
+        <p class="prose">Travel, tickets, and lodging for qualified models are funded as part of the house chapter, as set out in the written agreement. No placement, destination, or timeline is guaranteed.</p>
+      </div>
+      <div class="travel__qualify reveal delay-1">
+        <p class="roman">Qualification is flexible</p>
+        <ul class="travel__ways">
+          <li>
+            <h3>Coached creator income</h3>
+            <p>Earnings she is already building with us, reviewed on intake and in the written agreement.</p>
+          </li>
+          <li>
+            <h3>An existing remote job</h3>
+            <p>Work she already does from wherever she is, so she can move with the house.</p>
+          </li>
+          <li>
+            <h3>Proof of savings</h3>
+            <p>A reserve of her own, enough to show she can travel and live this chapter steadily.</p>
+          </li>
+        </ul>
+        <p class="step__note">The team reviews qualification on intake. It is not an automated gate, and it is not a promise of a destination.</p>
+      </div>
+    </section>
+
+    <div class="swag swag--b" aria-hidden="true">
+      <div class="swag__inner">
+        <img src="assets/img/garland-swag.webp" width="1246" height="288" alt="" decoding="async" loading="lazy">
+        <span class="swag__lights">
+          <i style="left:17.3%;top:26.3%"></i>
+          <i style="left:28.2%;top:27.1%"></i>
+          <i style="left:36.3%;top:28.2%"></i>
+          <i style="left:48.3%;top:27.1%"></i>
+          <i style="left:64.2%;top:28.0%"></i>
+          <i style="left:75.1%;top:29.5%"></i>
+          <i style="left:78.6%;top:34.7%"></i>
+          <i style="left:88.0%;top:39.2%"></i>
+          <i style="left:9.4%;top:67.4%"></i>
+          <i style="left:29.8%;top:70.6%"></i>
+          <i style="left:52.3%;top:67.1%"></i>
+          <i style="left:61.9%;top:63.0%"></i>
+          <i style="left:74.9%;top:68.7%"></i>
+          <i style="left:87.6%;top:62.6%"></i>
+        </span>
+      </div>
+    </div>
+
+    <section class="journey" id="paths" aria-label="The independence pipeline">
+      <article class="step">
+        <div class="step__art">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/img/vanity-800.webp 800w, assets/img/vanity-1152.webp 1152w"
+                    sizes="(min-width: 900px) 50vw, 100vw">
+            <img src="assets/img/vanity-1152.jpg"
+                 srcset="assets/img/vanity-800.jpg 800w, assets/img/vanity-1152.jpg 1152w"
+                 sizes="(min-width: 900px) 50vw, 100vw"
+                 width="1152" height="864"
+                 alt="A bubble-gum pink vanity with a Hollywood mirror of glowing bulbs, pearls, a red satin ribbon, a small green pine wreath with holly berries, and a pink Christmas tree with red bows in the reflection."
+                 loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="step__copy">
+          <p class="roman reveal">Step 1 · Onboarding / Coaching / Managed Solo</p>
+          <p class="split reveal">20 / 80 <small>Twenty remains hers, when we manage</small></p>
+          <h2 class="headline reveal">We direct, we coach, we advertise.</h2>
+          <p class="prose reveal">When we manage the work, the split is twenty to her and eighty to the house. We direct, chat, post, advertise, and run DMCA. Artists who shoot and direct themselves, solo only, cover their own setup. Artists shooting with other women in the network may have Feet, Hands &amp; Hair done if they qualify. Established creators can skip straight to Step 2.</p>
+          <p class="step__note reveal">No upfront fee. Guidance, advertising, and a playbook — from her own space, until she is ready.</p>
+        </div>
+      </article>
+
+      <article class="step step--flip step--house">
+        <div class="step__art">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/img/salon-800.webp 800w, assets/img/salon-1280.webp 1280w"
+                    sizes="(min-width: 900px) 50vw, 100vw">
+            <img src="assets/img/salon-1280.jpg"
+                 srcset="assets/img/salon-800.jpg 800w, assets/img/salon-1280.jpg 1280w"
+                 sizes="(min-width: 900px) 50vw, 100vw"
+                 width="1280" height="720"
+                 alt="A bubble-gum pink sitting room with a curved velvet sofa, a flocked pink Christmas tree tied with red satin bows, a lush green wreath with a red ribbon on the French doors, and a pine garland with red holly berries, snow falling outside."
+                 loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="step__copy">
+          <p class="roman reveal">Step 2 · The House &amp; Rotating Vetted Private Residences</p>
+          <p class="split reveal">20 / 80 <small>The eighty funds the build-up</small></p>
+          <h2 class="headline reveal">Housing, travel, production, and sisterhood.</h2>
+          <p class="prose reveal">Once she is in housing, the split remains twenty to her and eighty to the house. All of that eighty funds full lodging, travel and tickets for qualified models, production, growth, and sisterhood — and is aimed at building toward her own car, her own house, and her next venture. Sets are arranged in vetted private residences with written commercial-filming permission. That may include rotating beaches, mountain trips, ski resorts, and eligible international destinations where it is lawful, subject to passport, visa, and local compliance. Qualification for this chapter is flexible: coached creator income, an existing remote job, or proof of savings — reviewed by the team, and set out in the written agreement. The house also hosts shared private worlds for the women to play together and build a lasting network, including upcoming dedicated spaces: a WoW Forever guild just for the women, and a Minecraft world just for the women. All multi-streaming on Twitch, Kick, and YouTube, and all House gaming, are strictly 18+ mature-audience streams only.</p>
+          <p class="prose reveal">Education + a pet come with moving in. Upon entering Step 2, she commits to her education, at her own pace — and to caring for a receptive pet: a cat, a dog, or a lizard. This is required even before a car. Pets teach management and responsibility. Animals follow hierarchies, and she learns to stand, lovingly and responsibly, at the top of hers. The pet, the car, and the field of study are ultimately her choice and discretion, picked together with the lead agent, with real research behind each one. Everyone in a house trains her own pet. There is no rush on day one — comfort comes first — though we expect meaningful movement within roughly the first five years, and sooner is better. Staying depends on our ability to coach her: unique ambitions are welcomed when a real mind is behind them, and we only step back from empty box-checking. The goal is not only making money — it is transmuting and creating polyglots who can build a strong living while mastering other fields at the same time, toward their real dreams. We are looking for genuine animal lovers. We are here to serve good women, not enable all women. It comes with time — genuine, patient coaching into success, growing together as a whole unit and a lasting network.</p>
+          <p class="step__note reveal">A chapter, not a cage. Her dignity, her boundaries, and her exit remain hers. The aim is independence within a year, with objective milestones defined in writing — no earnings or timeline are guaranteed.</p>
+        </div>
+      </article>
+
+      <article class="step step--own">
+        <div class="step__art">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/img/village-house-800.webp 800w, assets/img/village-house-1280.webp 1280w"
+                    sizes="(min-width: 900px) 50vw, 100vw">
+            <img src="assets/img/village-house-1280.jpg"
+                 srcset="assets/img/village-house-800.jpg 800w, assets/img/village-house-1280.jpg 1280w"
+                 sizes="(min-width: 900px) 50vw, 100vw"
+                 width="1280" height="720"
+                 alt="A unique glowing bubble-gum pink private cottage in Mrs. Claus’s Village at the North Pole, fairy lights and pine garland on a snowy roof, a slender red-and-white candy-cane lamp post with a wreath, a carved wooden sign, moonlight on an icy ocean, a distant pink castle, a full moon and the Milky Way."
+                 loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="step__copy">
+          <p class="roman reveal">Step 3 · Execute &amp; Graduate — Move Out or Join The Pride</p>
+          <p class="split reveal">80 / 20 <small>Eighty becomes hers</small></p>
+          <h2 class="headline reveal">Full control. The house stays close, if she wants it.</h2>
+          <p class="prose reveal">When she executes and graduates, the split flips to eighty to her and twenty to the house. She takes full control. HerOwnHouse can stay on as consultant: priority support, VIP marketing and advertising, and Downfall Assistance — the planned creator-owned reserve in an FDIC-insured savings account in her name alone. She may move out into a house of her own, or, for a very few, join The Pride.</p>
+          <p class="step__note reveal">The house at the end of the path is hers, in her name. No earnings or timeline are guaranteed.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="pride" id="pride" aria-label="The Pride, a very limited stay-on option">
+      <div class="pride__poster reveal">
+        <p class="kicker">A very limited stay-on</p>
+        <h2 class="headline">The Pride is <em>not</em> the plan.</h2>
+        <p class="pride__pull">Not preferred. Very, very limited. Do not come expecting a spot.</p>
+        <p class="prose">For the rare few who want to stay after graduating, there is The Pride: helping mentor newer creators while furthering their own career, in a safe, cozy, active house. It is not preferred, and it is very, very limited. Our real goal is getting her her own space and her own responsibility. For the few women who truly thrive in a house like this, it is welcomed.</p>
+        <p class="step__note">Some people need their own space and responsibility — that is what we are built to provide. Some people need a safe, cozy, active environment, and we can be that, for a very few.</p>
+      </div>
+    </section>
+
+    <section class="control" id="control">
+      <div class="control__art">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/img/pole-close-540.webp 540w, assets/img/pole-close-864.webp 864w"
+                  sizes="(min-width: 900px) 42vw, 100vw">
+          <img src="assets/img/pole-close-864.jpg"
+               srcset="assets/img/pole-close-540.jpg 540w, assets/img/pole-close-864.jpg 864w"
+               sizes="(min-width: 900px) 42vw, 100vw"
+               width="864" height="1152"
+               alt="Close photograph of a glossy classic red-and-white candy-cane North Pole post, a lush green pine wreath, a red satin bow, neatly clustered red holly berries, fairy lights and falling snow."
+               loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="control__copy">
+        <p class="kicker reveal">Her control</p>
+        <h2 class="headline reveal">The right to take it all back.</h2>
+        <p class="prose reveal">Participation is 100% voluntary. At every step of the pipeline, she can take full control of her logins, her accounts, her content, and her direction at any time. She keeps her own IDs and passports at all times, she sets her own boundaries, and she may exit without debt lock-in or exit penalties. We do not hold the keys.</p>
+        <p class="prose reveal">We manage the work while she is with us. If and when she leaves, we transition on the terms agreed at signing, as an independent creator partnership governed by that written agreement. Everything is geared toward giving her real independence, not a softer kind of keep.</p>
+        <p class="prose reveal">Before any production, we require strict 18+ government-ID verification and full recordkeeping under 18 U.S.C. § 2257, with a designated Custodian of Records.</p>
+      </div>
+    </section>
+
+    <section class="reserve" id="reserve" aria-label="Downfall Assistance, a planned creator-owned reserve">
+      <div class="reserve__copy reveal">
+        <p class="kicker">A planned reserve, if she wants it</p>
+        <h2 class="headline">Downfall Assistance, in her name alone.</h2>
+        <p class="prose">If she chooses it, an agreed percentage of her pay is routed by direct deposit into a savings account solely in her own name, at an FDIC-insured bank — a reserve she owns. HerOwnHouse does not hold, pool, or invest her funds, and we are not a bank, an escrow agent, or a financial advisor.</p>
+      </div>
+      <figure class="reserve__still reveal delay-1">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/img/key-still-540.webp 540w, assets/img/key-still-864.webp 864w"
+                  sizes="(min-width: 900px) 38vw, 100vw">
+          <img src="assets/img/key-still-864.jpg"
+               srcset="assets/img/key-still-540.jpg 540w, assets/img/key-still-864.jpg 864w"
+               sizes="(min-width: 900px) 38vw, 100vw"
+               width="864" height="1152"
+               alt="A sunlit still-life: a brass house key, a cream envelope sealed in rose wax, pale rose petals, and a coupe of rosé on linen."
+               loading="lazy" decoding="async">
+        </picture>
+        <figcaption>A reserve in her name alone.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pillars" id="pillars">
+      <div class="pillars__art">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/img/tree-540.webp 540w, assets/img/tree-864.webp 864w"
+                  sizes="(min-width: 900px) 50vw, 100vw">
+          <img src="assets/img/tree-864.jpg"
+               srcset="assets/img/tree-540.jpg 540w, assets/img/tree-864.jpg 864w"
+               sizes="(min-width: 900px) 50vw, 100vw"
+               width="864" height="1152"
+               alt="Close photograph of a flocked blush-pink Christmas tree with warm fairy lights, pearl and red glass ornaments, red and blush satin ribbons, and tidy clusters of red holly berries among green pine."
+               loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="pillars__copy">
+      <div class="reveal">
+        <p class="kicker">On leaks</p>
+        <h2 class="headline">Expect them. Then we hunt them — even after she goes.</h2>
+        <p class="prose">We are frank at the door: leaks happen. We file authorized DMCA takedown requests under 17 U.S.C. § 512 and keep monitoring for copies of her work, so we can catch them before they gather a crowd. A proprietary video-tokenization scanner — planned, and in development — is being built to help fingerprint her work and keep those requests running.</p>
+        <p class="prose">If she ever wants to leave the industry, we keep Leave Clean: post-exit DMCA takedown sweeps for an agreed window, using commercially reasonable efforts. No service can guarantee permanent removal from every third-party site — we stay after it anyway.</p>
+      </div>
+      <div class="reveal delay-1">
+        <p class="kicker">The Self-Respect Standard</p>
+        <h2 class="headline">Honor the body. Choose the work.</h2>
+        <p class="prose">The work is adult. The standard is not humiliation. Women honor themselves and their bodies — not with vanity, and not with degradation they did not choose. An outlet, on her terms, that compels respect from the men who watch and partake. Even the most private work is reserved for women who genuinely want it, and even then it holds the line.</p>
+        <p class="closing">Be a HoH — a self-loving one that compels respect.</p>
+      </div>
+      </div>
+    </section>
+
+    <div class="swag swag--c" aria-hidden="true">
+      <div class="swag__inner">
+        <img src="assets/img/garland-swag.webp" width="1246" height="288" alt="" decoding="async" loading="lazy">
+        <span class="swag__lights">
+          <i style="left:17.3%;top:26.3%"></i>
+          <i style="left:28.2%;top:27.1%"></i>
+          <i style="left:36.3%;top:28.2%"></i>
+          <i style="left:48.3%;top:27.1%"></i>
+          <i style="left:64.2%;top:28.0%"></i>
+          <i style="left:75.1%;top:29.5%"></i>
+          <i style="left:78.6%;top:34.7%"></i>
+          <i style="left:88.0%;top:39.2%"></i>
+          <i style="left:9.4%;top:67.4%"></i>
+          <i style="left:29.8%;top:70.6%"></i>
+          <i style="left:52.3%;top:67.1%"></i>
+          <i style="left:61.9%;top:63.0%"></i>
+          <i style="left:74.9%;top:68.7%"></i>
+          <i style="left:87.6%;top:62.6%"></i>
+        </span>
+      </div>
+    </div>
+
+    <section class="section inquire" id="inquire">
+      <div class="inquire__grid">
+        <div class="reveal">
+          <p class="kicker">Inquire</p>
+          <h2 class="headline">Tell us what you want. We champion that.</h2>
+          <p class="prose">Choose any specialties that feel like you — one, several, or none yet — and then write everything you want to do. Your vision, your boundaries, your rules. The goal is to champion her. Whether she is exploring herself or with others, and wants to share it with the world, she does only what she wants, and only with consent.</p>
+          <p class="prose">HerOwnHouse is the agency behind giving women their own brand — adult, 18+ streaming, or both. We are mainly here to lift women through the adult industry into business, streaming, and education; or to walk with a business-minded, educated woman who genuinely desires being a voyeur or exhibitionist, and help her transmute that into work on her own terms. While we are mainly an adult and 18+ streaming agency, on special occasions we also take on purely streaming and business applicants with no adult content, if we feel we can really serve them. All applicants are encouraged to apply; we read and review every single one.</p>
+          <p class="prose">We don’t normally accept applicants. For this short season the doors are open. We barely take on outside applicants, so don’t be discouraged — you never know. It’s Christmas season, and Mrs. Claus’s Workshop is back open! During the open window we review up to 5,000 applications a day, and invite codes are given priority — both are reviewed by the team on intake, not as an automated gate. Send only what you want to send. A letter is enough. Picture or video links, and any notes, are welcome at your discretion — never required. If you were given an invite code, or a direct link that carries one, enter it so the team can give it priority on intake.</p>
+          <p class="prose">This page does not store your letter. It prepares a message in your own mail, addressed to us. Verification of age is required before any agreement is offered. An inquiry is not a promise of representation.</p>
+          <p class="aside-note">Letters go to inquiries@herownhouse.com.</p>
+        </div>
+
+        <form class="form reveal delay-1" id="inquire-form" novalidate>
+          <div class="field">
+            <label for="name">Preferred name</label>
+            <input type="text" id="name" name="name" autocomplete="nickname" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="email">Letters to</label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+          </div>
+          <div class="field">
+            <label for="city">City or region <span class="optional">(optional)</span></label>
+            <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="120">
+          </div>
+          <div class="field">
+            <label for="invite">Invite code <span class="optional">(optional — the team reviews invite-code priority on intake)</span></label>
+            <input type="text" id="invite" name="invite" autocomplete="off" spellcheck="false" maxlength="80" placeholder="If you were given a code, enter it here.">
+          </div>
+
+          <fieldset class="paths">
+            <legend class="legend">The path</legend>
+            <ul class="path-list">
+              <li>
+                <label>
+                  <input type="radio" name="path" value="independent" required>
+                  <span>Onboarding / Managed Solo <small>20 / 80 when we manage — we direct, chat, post, advertise, and run DMCA</small></span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="radio" name="path" value="house">
+                  <span>The House <small>20 / 80 — ready to be housed or already established; qualification is flexible</small></span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="radio" name="path" value="streaming-business">
+                  <span>Other Applicant — Streaming &amp; Business Only (No Adult Content) <small>On special occasions we take purely streaming and business applicants if we feel we can really serve them. Leave specialties blank.</small></span>
+                </label>
+              </li>
+            </ul>
+          </fieldset>
+
+          <fieldset class="picks" id="specialty-picks">
+            <legend class="legend">Specialties you may want <span class="optional">(optional — leave blank if you are applying as Other Applicant, with no adult content)</span></legend>
+            <ul class="pick-list">
+              <li class="pick">
+                <label>
+                  <input type="checkbox" name="specialty" value="Feet Content">
+                  <span>Feet Content <small>A specialty you elect, on your terms</small></span>
+                </label>
+              </li>
+              <li class="pick">
+                <label>
+                  <input type="checkbox" name="specialty" value="Faceless Content">
+                  <span>Faceless Content <small>The work, without a public face</small></span>
+                </label>
+              </li>
+              <li class="pick">
+                <label>
+                  <input type="checkbox" name="specialty" value="Free Use">
+                  <span>Free Use <small>Only if you choose it, and only by your rules</small></span>
+                </label>
+              </li>
+              <li class="pick">
+                <label>
+                  <input type="checkbox" name="specialty" value="Solo">
+                  <span>Solo <small>Work you make on your own</small></span>
+                </label>
+              </li>
+              <li class="pick">
+                <label>
+                  <input type="checkbox" name="specialty" value="Cum Work">
+                  <span>Cum Work <small>A specialty you name, never one we push</small></span>
+                </label>
+              </li>
+              <li class="pick">
+                <label>
+                  <input type="checkbox" name="specialty" value="Kink Categories">
+                  <span>Kink Categories <small>Consensual adult roleplay, and the niches you name</small></span>
+                </label>
+              </li>
+            </ul>
+          </fieldset>
+
+          <div class="field">
+            <label for="letter">Tell us everything you want to do</label>
+            <textarea id="letter" name="letter" maxlength="5000" required placeholder="Your vision, your boundaries, your rules — write everything you want to do."></textarea>
+          </div>
+          <div class="field">
+            <label for="samples">Picture or video links, or a note <span class="optional">(optional — only if you want to share)</span></label>
+            <textarea id="samples" name="samples" maxlength="2000" placeholder="Links or a short note, at your discretion. You may leave this blank."></textarea>
+          </div>
+
+          <fieldset class="checks">
+            <legend class="legend">Confirmations</legend>
+            <label class="check">
+              <input type="checkbox" name="age" required>
+              <span>I confirm I am a woman, 18 years of age or older.</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="notOffer" required>
+              <span>I understand this is an inquiry, not an offer of representation.</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="education" required>
+              <span>Will you eventually be ready to pursue your education (high school/GED, self-paced college, or full degree — at your own pace)? This part is required.</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="pet" required>
+              <span>Are you an animal lover willing to care for a receptive pet upon entering Step 2 / moving in? A cat, a dog, or a lizard — required even before a car. This part is required.</span>
+            </label>
+          </fieldset>
+
+          <p class="form__err" id="form-err" role="alert" aria-live="polite"></p>
+          <button class="mark" type="submit">Write to the house</button>
+
+          <div class="thanks" id="form-thanks" role="status" aria-live="polite">
+            <h3>Your letter is ready.</h3>
+            <p>Your mail client should open with the inquiry addressed to HerOwnHouse. If it does not, copy the prepared letter below and send it to inquiries@herownhouse.com.</p>
+            <pre id="form-preview"></pre>
+            <button class="copy-msg" id="copy-letter" type="button">Copy the letter</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="next" id="next">
+        <p class="kicker reveal">What happens next</p>
+        <h2 class="headline reveal">A meeting first. A shoot only if you both say yes.</h2>
+        <div class="stages">
+          <article class="stage reveal">
+            <p class="roman">Stage I</p>
+            <h3>The introduction</h3>
+            <p>The first meeting — online or in person — is only an introduction. There is no pressure, and there is no shooting.</p>
+          </article>
+          <article class="stage reveal delay-1">
+            <p class="roman">Stage II</p>
+            <h3>If both sides move forward</h3>
+            <p>Candidates shooting real content in the home city may have hair, nails, and the like done if they want them. Lodging and meals for the shooting window are covered as set out in the written agreement, in vetted private residences with written commercial-filming permission.</p>
+          </article>
+        </div>
+        <p class="next__note reveal">Solo and at-home creators who shoot and direct themselves cover their own setup and expenses.</p>
+      </div>
+    </section>
+  </main>
+
+    <div class="swag swag--d" aria-hidden="true">
+      <div class="swag__inner">
+        <img src="assets/img/garland-swag.webp" width="1246" height="288" alt="" decoding="async" loading="lazy">
+        <span class="swag__lights">
+          <i style="left:17.3%;top:26.3%"></i>
+          <i style="left:28.2%;top:27.1%"></i>
+          <i style="left:36.3%;top:28.2%"></i>
+          <i style="left:48.3%;top:27.1%"></i>
+          <i style="left:64.2%;top:28.0%"></i>
+          <i style="left:75.1%;top:29.5%"></i>
+          <i style="left:78.6%;top:34.7%"></i>
+          <i style="left:88.0%;top:39.2%"></i>
+          <i style="left:9.4%;top:67.4%"></i>
+          <i style="left:29.8%;top:70.6%"></i>
+          <i style="left:52.3%;top:67.1%"></i>
+          <i style="left:61.9%;top:63.0%"></i>
+          <i style="left:74.9%;top:68.7%"></i>
+          <i style="left:87.6%;top:62.6%"></i>
+        </span>
+      </div>
+    </div>
+
+  <footer class="colophon">
+    <p><strong>HerOwnHouse</strong> is built for women creators, 18 or older only. Age and identity are confirmed before any agreement is offered. This page is unlisted, and is not submitted to search engines.</p>
+    <p>An inquiry is prepared in your own mail client; this site does not store the letter. An inquiry is not a promise of a partnership.</p>
+    <p>18+ only. Pre-launch concept; not an offer of employment, housing, or financial services. All partnerships are governed by written agreement. No earnings are guaranteed.</p>
+    <p>© 2026 HerOwnHouse. All rights reserved.</p>
+  </footer>
+
+  <script src="site.js" defer></script>
+</body>
+</html>
